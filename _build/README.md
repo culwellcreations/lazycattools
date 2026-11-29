@@ -49,3 +49,14 @@ Word Unscrambler, Anagram Solver, Scrabble Word Finder and Word Counter, at `/wo
 - **Engine:** `assets/js/word-games.js` (unscramble, anagrams, Scrabble scoring) is shared by the three word-list tools and the tests. The Word Counter's logic is in its own `tool.js`.
 - **Build:** `node _build/build-word-games.mjs`, then `node _build/build-kitchen.mjs` (sitemap). Script and style links carry a content hash, so there are no version numbers to bump.
 - **Test:** `node _build/test-word-games.mjs`.
+
+# File & Image tools
+
+Image Compressor, Image Resizer, Image Converter and Image Cropper, at `/image-tools/<slug>/`.
+
+- **List:** `_build/image-tools/list.mjs` drives the homepage cards, the "More file & image tools" block, the sitemap and `llms.txt`.
+- **Pages:** page text and controls in `_build/image-tools/<slug>.mjs`; shared markup (drop zone, before/after panels, download button) in `_build/image-tools/shared.mjs`; behavior in `image-tools/<slug>/tool.js`.
+- **File handling:** `assets/js/image-tools.js`, shared by all four and meant for the PDF tools next. It checks the file's real type from its first bytes, draws to a canvas, saves a new file only when Download is clicked, and never uploads anything. On iPhone and iPad it scales photos over 16.7 megapixels to fit Safari's canvas limit and says so.
+- **Shared page builder:** `_build/section-pages.mjs` builds both the Word Games and the File & Image sections (header, footer, FAQ, More block, homepage cards, llms.txt).
+- **Build:** `node _build/build-image-tools.mjs`, then `node _build/build-kitchen.mjs` (sitemap).
+- **Test:** `node _build/test-image-tools.mjs` covers file-type checks, sizes, resize presets and the crop-box math. The canvas work itself needs a browser: open each page in the local preview and run a photo through it.
