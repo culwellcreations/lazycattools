@@ -57,6 +57,17 @@ Image Compressor, Image Resizer, Image Converter and Image Cropper, at `/image-t
 - **List:** `_build/image-tools/list.mjs` drives the homepage cards, the "More file & image tools" block, the sitemap and `llms.txt`.
 - **Pages:** page text and controls in `_build/image-tools/<slug>.mjs`; shared markup (drop zone, before/after panels, download button) in `_build/image-tools/shared.mjs`; behavior in `image-tools/<slug>/tool.js`.
 - **File handling:** `assets/js/image-tools.js`, shared by all four and meant for the PDF tools next. It checks the file's real type from its first bytes, draws to a canvas, saves a new file only when Download is clicked, and never uploads anything. On iPhone and iPad it scales photos over 16.7 megapixels to fit Safari's canvas limit and says so.
-- **Shared page builder:** `_build/section-pages.mjs` builds both the Word Games and the File & Image sections (header, footer, FAQ, More block, homepage cards, llms.txt).
+- **Shared page builder:** `_build/section-pages.mjs` builds the Word Games, File & Image and Time sections (header, footer, FAQ, More block, homepage cards, llms.txt).
 - **Build:** `node _build/build-image-tools.mjs`, then `node _build/build-kitchen.mjs` (sitemap).
 - **Test:** `node _build/test-image-tools.mjs` covers file-type checks, sizes, resize presets and the crop-box math. The canvas work itself needs a browser: open each page in the local preview and run a photo through it.
+
+# Time tools
+
+Countdown Timer, Pomodoro Timer, Date Calculator and Stopwatch, at `/time-tools/<slug>/`.
+
+- **List:** `_build/time-tools/list.mjs` drives the homepage cards, the "More time tools" block, the sitemap and `llms.txt`.
+- **Pages:** page text and controls in `_build/time-tools/<slug>.mjs`; shared lines (runs-while-open, time zone, privacy) in `_build/time-tools/shared.mjs`; behavior in `time-tools/<slug>/tool.js`.
+- **Time handling:** `assets/js/time-tools.js`. Calendar dates are `YYYY-MM-DD` strings counted in UTC days, so daylight saving never adds or loses a day. Countdowns use the visitor's own time zone. The timers keep time against the clock (an end time, or `performance.now()`), not by counting ticks, so a slow background tab stays accurate. Sound is off unless the visitor ticks the box.
+- **Countdown links:** `?date=YYYY-MM-DD&time=HH:MM&name=…` (time left out when it's midnight, name cut to 60 characters). Bad dates in a link show a message and the form.
+- **Build:** `node _build/build-time-tools.mjs`, then `node _build/build-kitchen.mjs` (sitemap).
+- **Test:** `node _build/test-time-tools.mjs` covers the date math (leap years, month ends, DST), presets, countdown states, links, clock text, Pomodoro order and lap marks, plus the built pages. Try it in other zones too: `TZ=Europe/London node _build/test-time-tools.mjs`. The live timers need a browser; speed them up by offsetting `Date.now` (Pomodoro) or `performance.now` (Stopwatch) in the console.

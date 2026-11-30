@@ -1,0 +1,108 @@
+/* Time Tools pages. Loads after site.css and tool.css; brand tokens come from site.css. */
+
+.tt-group-label { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+.tt-zone, .tt-open { margin-top: -0.3rem; }
+.tt-private { margin-top: 1.25rem; }
+.tt-when { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+input[type="date"], input[type="time"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit; font-size: 1rem;
+}
+input[type="date"]:focus-visible, input[type="time"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+
+/* Countdown */
+.tt-view { text-align: center; align-items: center; }
+.tt-event { font-size: clamp(1.4rem, 5vw, 1.9rem); font-weight: 800; color: var(--ink); line-height: 1.2; overflow-wrap: anywhere; }
+.tt-event:focus { outline: none; }
+.tt-target { font-weight: 600; color: var(--stone); margin-top: -0.6rem; }
+.cd-units {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem;
+  width: 100%;
+}
+.cd-unit {
+  display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+  padding: 0.9rem 0.3rem 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.cd-num {
+  font-size: clamp(1.9rem, 9vw, 3.2rem); font-weight: 800; line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+}
+.cd-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--stone); }
+.cd-units.is-done .cd-num { color: var(--stone); }
+.tt-done {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  background: var(--warm-bg);
+  border: 1px solid var(--warm-border);
+  border-radius: var(--radius);
+  color: var(--warm-text); font-size: 1.15rem; font-weight: 800;
+}
+
+/* Big clocks: Pomodoro and Stopwatch */
+.tt-clock-wrap { align-items: center; text-align: center; gap: 0.75rem; }
+.tt-block {
+  font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.tt-clock-wrap[data-kind="short"] .tt-block, .tt-clock-wrap[data-kind="long"] .tt-block { color: var(--warm); }
+.tt-clock {
+  font-size: clamp(3.4rem, 18vw, 6rem); font-weight: 800; line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums; letter-spacing: -0.03em;
+}
+.tt-clock-sw { font-size: clamp(2.5rem, 13vw, 4.75rem); }
+.tt-clock-key { font-size: 0.75rem; font-weight: 600; color: var(--stone); margin-top: -0.4rem; }
+.tt-buttons {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem;
+  width: 100%; max-width: 30rem;
+}
+.tt-big { min-height: 56px; font-size: 1.05rem; width: 100%; display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+.tt-count { font-weight: 600; color: var(--stone); }
+.tt-count strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.tt-settings { border-top: 1px solid var(--border); padding-top: 1.25rem; margin-top: 1.5rem; }
+
+/* Laps */
+.tt-laps { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.tt-lap-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tt-lap-table th {
+  text-align: left; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--stone); padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--border);
+}
+.tt-lap-table td { padding: 0.6rem; border-bottom: 1px solid var(--border); font-weight: 600; color: var(--ink); }
+.tt-lap-table th:not(:first-child), .tt-lap-table td:not(:first-child) { text-align: right; }
+.tt-lap-table td:first-child { white-space: nowrap; }
+@media (max-width: 420px) { .tt-lap-table td, .tt-lap-table th { padding-inline: 0.35rem; } .tt-lap-table td { font-size: 0.92rem; } }
+.tt-lap-table tr.is-fastest td { background: #ECFDF3; }
+.tt-lap-table tr.is-slowest td { background: var(--warm-bg); }
+.tt-tag {
+  display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.45rem;
+  border-radius: 999px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.02em; vertical-align: 0.1em;
+}
+.tt-fastest { background: #fff; color: #166534; border: 1px solid #86EFAC; }
+.tt-slowest { background: #fff; color: var(--warm-text); border: 1px solid var(--warm-border); }
+
+/* Date calculator */
+.tt-mode { display: flex; flex-direction: column; gap: 0.9rem; }
+.tt-detail { text-align: center; color: var(--stone); font-weight: 600; }
+.segmented .seg { white-space: normal; }
+
+@media (max-width: 420px) {
+  .cd-units { gap: 0.4rem; }
+  .cd-unit { padding-inline: 0.15rem; }
+  .cd-label { font-size: 0.72rem; letter-spacing: 0.02em; }
+}
+@media (max-width: 359px) {
+  .cd-units { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tt-lap-table td:first-child { white-space: normal; }
+  .tt-tag { display: table; margin: 0.25rem 0 0; }
+}
