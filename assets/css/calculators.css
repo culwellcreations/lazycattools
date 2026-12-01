@@ -1,0 +1,77 @@
+/* Everyday Calculators pages. Loads after site.css and tool.css; brand tokens come from site.css. */
+
+.calc-group-label { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+.calc-mode { display: flex; flex-direction: column; gap: 0.9rem; }
+.calc-private { margin-top: 1.25rem; }
+.calc-estimate { margin-top: 1rem; }
+.segmented .seg { white-space: normal; }
+
+/* Bigger number fields than the site default: these are typed on a phone, at a table. */
+.calc-mode input, .input-section input[type="text"], .input-section input[type="number"], .input-section select {
+  min-height: 52px; font-size: 1.15rem; font-weight: 700;
+}
+.input-section select { font-weight: 600; font-size: 1rem; }
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* Two fields joined by a word: "20 % of 150" */
+.calc-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.75rem; align-items: start; }
+.calc-joiner { padding-top: 2.15rem; font-weight: 700; color: var(--stone); text-align: center; white-space: nowrap; }
+@media (max-width: 480px) {
+  .calc-row { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+  .calc-joiner { padding-top: 0; text-align: left; }
+}
+
+/* $ and % inside a field */
+.calc-affix { position: relative; }
+.calc-prefix, .calc-suffix {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  font-size: 1.1rem; font-weight: 700; color: var(--stone); pointer-events: none;
+}
+.calc-prefix { left: 0.8rem; }
+.calc-suffix { right: 0.85rem; }
+.calc-affix.has-prefix input { padding-left: 1.75rem; }
+.calc-affix.has-suffix input { padding-right: 2.1rem; }
+
+.calc-field-error { margin-top: 0.1rem; }
+
+/* People stepper */
+.calc-stepper { display: grid; grid-template-columns: 56px minmax(0, 7rem) 56px; gap: 0.5rem; }
+.calc-stepper input { text-align: center; }
+.calc-step { min-height: 52px; padding: 0; font-size: 1.5rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Unit pickers with Swap between */
+.calc-units { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.75rem; align-items: end; }
+.calc-swap { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; }
+@media (max-width: 480px) {
+  .calc-units { grid-template-columns: minmax(0, 1fr); }
+  .calc-swap { justify-self: start; }
+}
+
+/* Loan inputs */
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem 0.9rem; }
+.calc-term { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; }
+.calc-term .segmented { flex-wrap: nowrap; }
+
+/* Answers */
+.calc-result { margin-top: 0.25rem; }
+.calc-dt-note { font-weight: 600; color: var(--stone); font-size: 0.85em; }
+.calc-result .result-box { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
+.calc-result .result-sub { margin-top: 0; color: var(--ink); font-weight: 600; text-wrap: pretty; }
+.calc-result .result-box.is-prompt .result-sub { color: var(--stone); font-size: 1rem; }
+.calc-big-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--stone); }
+.calc-factor { font-size: 0.88rem; color: var(--stone); font-weight: 600; }
+.calc-formula { font-size: 0.85rem; color: var(--stone); font-weight: 600; margin-top: 0.35rem; overflow-wrap: anywhere; }
+.calc-note { font-size: 0.9rem; font-weight: 700; color: var(--warm-text); text-wrap: pretty; }
+
+.calc-lines { width: 100%; max-width: 26rem; margin-top: 0.6rem; border-top: 1px solid var(--border); }
+.calc-line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.1rem 1rem; padding: 0.55rem 0.1rem; border-bottom: 1px solid var(--border); }
+.calc-line dt { font-weight: 600; color: var(--stone); text-align: left; white-space: nowrap; }
+.calc-dd-sub { display: block; font-size: 0.8rem; font-weight: 700; color: var(--stone); }
+.calc-line dd { margin-left: auto; font-size: 1.2rem; font-weight: 800; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+.calc-extra { border-top: none; }
+.calc-extra .calc-line dd { color: var(--accent); }
+.calc-lines[hidden], .calc-extra[hidden] { display: none; }
+
+/* Formula in the page text */
+.calc-formula-block { font-weight: 700; color: var(--ink); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.75rem 1rem; text-align: center; overflow-wrap: anywhere; }

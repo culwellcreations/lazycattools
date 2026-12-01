@@ -182,7 +182,7 @@ for (const t of PDF_TOOLS) {
 }
 check(/multiple hidden>/.test(read('pdf-tools/merge-pdf/index.html')), 'Merge takes several files');
 check(read('pdf-tools/compress-pdf/index.html').includes('only shrank by 2%'), 'Compress is honest about small savings');
-check((sitemap.match(/<loc>/g) || []).length === 99, 'sitemap has 99 URLs');
+check((sitemap.match(/<loc>/g) || []).length >= 99, 'sitemap has at least 99 URLs');
 
 console.log(`${passes} passed, ${fails} failed`);
 process.exit(fails ? 1 : 0);

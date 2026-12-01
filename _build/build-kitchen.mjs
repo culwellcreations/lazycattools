@@ -17,6 +17,7 @@ import { WORD_GAMES, wordGameUrl } from './word-games/list.mjs';
 import { IMAGE_TOOLS, imageToolUrl } from './image-tools/list.mjs';
 import { TIME_TOOLS, timeToolUrl } from './time-tools/list.mjs';
 import { PDF_TOOLS, pdfToolUrl } from './pdf-tools/list.mjs';
+import { CALCULATORS, calculatorUrl } from './calculators/list.mjs';
 import { KITCHEN_TOOLS_2 } from './kitchen-tools-2.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -618,6 +619,7 @@ function sitemap() {
     ...IMAGE_TOOLS.map((t) => [imageToolUrl(t), 'monthly', t.priority]),
     ...PDF_TOOLS.map((t) => [pdfToolUrl(t), 'monthly', t.priority]),
     ...TIME_TOOLS.map((t) => [timeToolUrl(t), 'monthly', t.priority]),
+    ...CALCULATORS.map((t) => [calculatorUrl(t), 'monthly', t.priority]),
   ];
   const pages = [['/pages/about/', 'yearly', '0.3'], ['/pages/privacy/', 'yearly', '0.3'], ['/pages/contact/', 'yearly', '0.3'], ['/pages/terms/', 'yearly', '0.3']];
   const kitchen = generated.map((p) => [p, 'monthly', KITCHEN_TOOLS_2.some((t) => t.path === p) ? '0.8' : (p === '/kitchen/' || TOOL_BLURBS.some((t) => t[0] === p)) ? '0.9' : '0.7']);
@@ -708,4 +710,4 @@ DATA.amounts.cups.forEach(cupsPage);
 sitemap();
 llms();
 homeKitchen();
-console.log(`Built ${generated.length} kitchen + guide pages; sitemap has ${generated.length + 5 + RANDOMIZERS.length + WORD_GAMES.length + IMAGE_TOOLS.length + PDF_TOOLS.length + TIME_TOOLS.length} URLs.`);
+console.log(`Built ${generated.length} kitchen + guide pages; sitemap has ${generated.length + 5 + RANDOMIZERS.length + WORD_GAMES.length + IMAGE_TOOLS.length + PDF_TOOLS.length + TIME_TOOLS.length + CALCULATORS.length} URLs.`);

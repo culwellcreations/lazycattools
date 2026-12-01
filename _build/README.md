@@ -83,3 +83,14 @@ Countdown Timer, Pomodoro Timer, Date Calculator and Stopwatch, at `/time-tools/
 - **Countdown links:** `?date=YYYY-MM-DD&time=HH:MM&name=…` (time left out when it's midnight, name cut to 60 characters). Bad dates in a link show a message and the form.
 - **Build:** `node _build/build-time-tools.mjs`, then `node _build/build-kitchen.mjs` (sitemap).
 - **Test:** `node _build/test-time-tools.mjs` covers the date math (leap years, month ends, DST), presets, countdown states, links, clock text, Pomodoro order and lap marks, plus the built pages. Try it in other zones too: `TZ=Europe/London node _build/test-time-tools.mjs`. The live timers need a browser; speed them up by offsetting `Date.now` (Pomodoro) or `performance.now` (Stopwatch) in the console.
+
+# Everyday Calculators
+
+Percentage Calculator, Tip Calculator, Unit Converter and Loan Calculator, at `/calculators/<slug>/`.
+
+- **List:** `_build/calculators/list.mjs` drives the homepage cards, the "More everyday calculators" block, the sitemap and `llms.txt`.
+- **Pages:** page text and controls in `_build/calculators/<slug>.mjs`; shared fields, answer box and privacy lines in `_build/calculators/shared.mjs`; behavior in `calculators/<slug>/tool.js`.
+- **Maths:** `assets/js/calculators.js`. Tips are worked out in whole cents. Units use the exact definitions (1 inch = 2.54 cm, 1 pound = 0.45359237 kg). Loans use the standard amortization formula, then run month by month for the totals and the extra-payment payoff.
+- **Fields:** amounts that can't be negative are `type="text" inputmode="decimal"` (decimal keypad). Fields that can be negative (percentages, temperatures) are `type="number"`, because the iPhone decimal keypad has no minus key. Inputs have `autocomplete="off"`, so a reload starts fresh.
+- **Build:** `node _build/build-calculators.mjs`, then `node _build/build-kitchen.mjs` (sitemap).
+- **Test:** `node _build/test-calculators.mjs` covers the spec's examples, formatting, every unit pair round-tripping, loan edge cases and the built pages.
