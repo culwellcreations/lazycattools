@@ -106,6 +106,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://lazycattools.com/pdf-tools/merge-pdf/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lazycattools.com/pdf-tools/split-pdf/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lazycattools.com/pdf-tools/rotate-pdf/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lazycattools.com/pdf-tools/compress-pdf/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://lazycattools.com/time-tools/countdown-timer/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

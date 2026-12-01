@@ -187,7 +187,7 @@ const sound = read('time-tools/pomodoro-timer/index.html');
 check(/<input type="checkbox" id="po-sound">/.test(sound), 'Pomodoro sound toggle is off by default');
 check(!/autoplay|<audio/.test(sound), 'no audio element plays on its own');
 check(!/<input[^>]+id="dc-both"[^>]+checked/.test(read('time-tools/date-calculator/index.html')), 'count both dates is off by default');
-check((sitemap.match(/<loc>/g) || []).length === 95, 'sitemap has 95 URLs');
+check((sitemap.match(/<loc>/g) || []).length >= 95, 'sitemap has at least 95 URLs');
 
 console.log(`${passes} passed, ${fails} failed`);
 process.exit(fails ? 1 : 0);

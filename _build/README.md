@@ -57,9 +57,21 @@ Image Compressor, Image Resizer, Image Converter and Image Cropper, at `/image-t
 - **List:** `_build/image-tools/list.mjs` drives the homepage cards, the "More file & image tools" block, the sitemap and `llms.txt`.
 - **Pages:** page text and controls in `_build/image-tools/<slug>.mjs`; shared markup (drop zone, before/after panels, download button) in `_build/image-tools/shared.mjs`; behavior in `image-tools/<slug>/tool.js`.
 - **File handling:** `assets/js/image-tools.js`, shared by all four and meant for the PDF tools next. It checks the file's real type from its first bytes, draws to a canvas, saves a new file only when Download is clicked, and never uploads anything. On iPhone and iPad it scales photos over 16.7 megapixels to fit Safari's canvas limit and says so.
-- **Shared page builder:** `_build/section-pages.mjs` builds the Word Games, File & Image and Time sections (header, footer, FAQ, More block, homepage cards, llms.txt).
+- **Shared page builder:** `_build/section-pages.mjs` builds the Word Games, File & Image, PDF and Time sections (header, footer, FAQ, More block, homepage cards, llms.txt).
 - **Build:** `node _build/build-image-tools.mjs`, then `node _build/build-kitchen.mjs` (sitemap).
 - **Test:** `node _build/test-image-tools.mjs` covers file-type checks, sizes, resize presets and the crop-box math. The canvas work itself needs a browser: open each page in the local preview and run a photo through it.
+
+# PDF tools
+
+Merge PDF, Split PDF, Rotate PDF and Compress PDF, at `/pdf-tools/<slug>/`.
+
+- **List:** `_build/pdf-tools/list.mjs` drives the homepage cards, the "More PDF tools" block, the sitemap and `llms.txt`.
+- **Pages:** page text in `_build/pdf-tools/<slug>.mjs`; shared markup (drop zone, file card, result block, privacy lines) in `_build/pdf-tools/shared.mjs`; behavior in `pdf-tools/<slug>/tool.js`. The drop zone and result block reuse the File & Image classes, so pages load `image-tools.css` before `pdf-tools.css`.
+- **Library:** pdf-lib 1.17.1 (MIT), bundled at `assets/vendor/pdf-lib-1.17.1.min.js` with its license beside it. It came from `npm pack pdf-lib@1.17.1`, and its checksum matched npm's published integrity hash. Nothing loads from a CDN.
+- **File handling:** `assets/js/pdf-tools.js` checks for a real `%PDF-` header, refuses password-protected files with the spec's message (it never asks for the password), turns other read errors into a plain "couldn't be read" message, and saves only when Download is clicked. Split's "every page" mode makes one ZIP (stored, not compressed, written by `zip()` in the same file).
+- **Compress:** re-saves the images inside the PDF as JPEG (Smaller file: 1600 px longest side, quality 0.6; Keep quality: 2600 px, 0.82), keeping an image only if it comes out at least 5% smaller. Text, fonts and page content streams aren't touched. It skips CMYK and other unusual colour spaces, masks, Decode/DecodeParms, non-8-bit and JPEG 2000 images. The result is opened again to check the page count before it's offered. If it isn't smaller, the page says to keep the original and hides Download.
+- **Build:** `node _build/build-pdf-tools.mjs`, then `node _build/build-kitchen.mjs` (sitemap).
+- **Test:** `node _build/test-pdf-tools.mjs` makes real PDFs with pdf-lib and checks merge order, page ranges, rotation, the ZIP (with the system `unzip`), the error messages and the built pages. Compress needs a canvas, so check it in the browser with a photo-heavy PDF and a text-only one.
 
 # Time tools
 
