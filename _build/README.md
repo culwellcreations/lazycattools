@@ -95,6 +95,17 @@ Percentage Calculator, Tip Calculator, Unit Converter and Loan Calculator, at `/
 - **Build:** `node _build/build-calculators.mjs`, then `node _build/build-kitchen.mjs` (sitemap).
 - **Test:** `node _build/test-calculators.mjs` covers the spec's examples, formatting, every unit pair round-tripping, loan edge cases and the built pages.
 
+# Color Tools
+
+Color Picker, Hex to RGB Converter, Color Palette Generator and Contrast Checker, at `/color-tools/<slug>/`.
+
+- **List:** `_build/color-tools/list.mjs` drives the homepage cards, the "More color tools" block, the sitemap and `llms.txt`.
+- **Pages:** page text and controls in `_build/color-tools/<slug>.mjs`; the picker, hex field, code lines with Copy buttons and privacy lines in `_build/color-tools/shared.mjs`; behavior in `color-tools/<slug>/tool.js`.
+- **Maths and widgets:** `assets/js/colors.js`. Hex accepts 3 or 6 digits, with or without #. RGB to HSL is the standard max/min formula. Palettes use HSL harmony (complementary +180°, analogous ±30°/±60°, triadic +120°/+240°, monochromatic lightness 20–80%), always include the base color, and keep locked slots. Contrast is the WCAG 2.1 relative-luminance ratio, shown rounded DOWN to 1 decimal so the shown number never disagrees with Pass/Fail (#777777 on white is 4.48:1: shown 4.4:1, fails AA).
+- **Copy buttons:** any `<button data-copy="id">` copies that element's text (Clipboard API, with a fallback) and says "Copied" for a moment; `#ct-copy-announce` tells screen readers.
+- **Build:** `node _build/build-color-tools.mjs`, then `node _build/build-kitchen.mjs` (sitemap).
+- **Test:** `node _build/test-color-tools.mjs` covers the spec's examples, hex parsing, RGB/HSL/HSV round trips, WCAG ratios and thresholds, every harmony (5 distinct colors including the base) and the built pages.
+
 ## Home screen icon and tip
 
 - `site.webmanifest` and `assets/icons/` (apple-touch-icon 180, 192, 512 and a maskable 512) are linked from every page head, next to the favicon. The icons are the cat cropped from `assets/images/lazycatlogo.png` on white. `display` is `browser`, so a saved shortcut opens the page in the normal browser, ads and all.
