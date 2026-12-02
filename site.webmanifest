@@ -1,0 +1,26 @@
+{
+  "name": "Lazy Cat Tools",
+  "short_name": "Lazy Cat",
+  "description": "Free, simple tools that work in your browser: kitchen converters, timers, calculators, PDF and image tools.",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

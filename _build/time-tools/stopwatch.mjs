@@ -1,6 +1,7 @@
 import { OPEN_NOTE, PRIVATE_NOTE, PRIVATE_SECTION } from './shared.mjs';
 
 export default {
+  homeTip: true, // phones get a "save to your home screen" tip under the tool
   title: 'Stopwatch | Free Online Stopwatch with Laps | Lazy Cat Tools',
   description: 'Free online stopwatch with laps. Time a run, a cook, or a task. No sign-up.',
   ogDescription: 'A simple online stopwatch with laps, in tenths of a second. Free, no sign-up.',

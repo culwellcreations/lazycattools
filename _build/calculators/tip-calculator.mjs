@@ -3,6 +3,7 @@ import { segmented, field, PRIVATE_NOTE, PRIVATE_SECTION } from './shared.mjs';
 const line = (id, label) => `    <div class="calc-line"><dt>${label}</dt><dd id="${id}"></dd></div>`;
 
 export default {
+  homeTip: true, // phones get a "save to your home screen" tip under the tool
   title: 'Tip Calculator | Work Out Tip & Split the Bill, Free | Lazy Cat Tools',
   description: 'Free tip calculator. Work out the tip, the total, and what each person owes. No sign-up.',
   ogDescription: 'Work out a 15%, 18%, 20% or 25% tip, the total, and each person\'s share of the bill. Free, no sign-up.',

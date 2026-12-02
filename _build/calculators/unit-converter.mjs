@@ -6,6 +6,7 @@ const select = (id, label) => `    <div class="field-group">
     </div>`;
 
 export default {
+  homeTip: true, // phones get a "save to your home screen" tip under the tool
   title: 'Unit Converter | Length, Weight & Temperature, Free | Lazy Cat Tools',
   description: 'Free unit converter. Convert inches to cm, pounds to kg, Fahrenheit to Celsius and more. No sign-up.',
   ogDescription: 'Convert inches, feet, miles, cm and km, ounces, pounds, grams and kg, and °F, °C and K on one page. Free, no sign-up.',

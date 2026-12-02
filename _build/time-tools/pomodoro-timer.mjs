@@ -6,6 +6,7 @@ const len = (id, label, [min, max, value]) => `    <div class="field-group">
     </div>`;
 
 export default {
+  homeTip: true, // phones get a "save to your home screen" tip under the tool
   title: 'Pomodoro Timer | Focus Timer, 25/5, Free | Lazy Cat Tools',
   description: 'Free Pomodoro timer. Focus for 25 minutes, break for 5. No sign-up, nothing installed.',
   ogDescription: 'A simple Pomodoro focus timer: 25 minutes on, 5 off, a long break after 4 rounds. Adjustable, free, no sign-up.',

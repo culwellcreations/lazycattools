@@ -11,6 +11,7 @@ export const PRESETS = [
 const unit = (id, label) => `    <div class="cd-unit"><span class="cd-num" id="cd-${id}">0</span><span class="cd-label">${label}</span></div>`;
 
 export default {
+  homeTip: true, // phones get a "save to your home screen" tip under the tool
   title: 'Countdown Timer | Count Down to Any Date, Free | Lazy Cat Tools',
   description: 'Free countdown timer. Count down to a birthday, holiday, or any date. Share the link, no sign-up.',
   ogDescription: 'Count down to Christmas, a birthday or any date, live to the second. Copy the link to share it. Free, no sign-up.',

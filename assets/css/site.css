@@ -396,3 +396,37 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── Home screen tip (phones only, added by /assets/js/home-tip.js) ───────── */
+
+.home-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+  padding: 0.625rem 0.25rem 0.625rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--stone);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.home-tip p { flex: 1; padding-top: 0.2rem; }
+.home-tip strong { color: var(--ink); font-weight: 700; }
+.home-tip-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -0.5rem 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--stone);
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.home-tip-close:hover { color: var(--ink); background: var(--bg); }
+.home-tip-close:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }

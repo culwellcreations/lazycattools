@@ -94,3 +94,9 @@ Percentage Calculator, Tip Calculator, Unit Converter and Loan Calculator, at `/
 - **Fields:** amounts that can't be negative are `type="text" inputmode="decimal"` (decimal keypad). Fields that can be negative (percentages, temperatures) are `type="number"`, because the iPhone decimal keypad has no minus key. Inputs have `autocomplete="off"`, so a reload starts fresh.
 - **Build:** `node _build/build-calculators.mjs`, then `node _build/build-kitchen.mjs` (sitemap).
 - **Test:** `node _build/test-calculators.mjs` covers the spec's examples, formatting, every unit pair round-tripping, loan edge cases and the built pages.
+
+## Home screen icon and tip
+
+- `site.webmanifest` and `assets/icons/` (apple-touch-icon 180, 192, 512 and a maskable 512) are linked from every page head, next to the favicon. The icons are the cat cropped from `assets/images/lazycatlogo.png` on white. `display` is `browser`, so a saved shortcut opens the page in the normal browser, ads and all.
+- `assets/js/home-tip.js` adds a one-line "save it to your home screen" note under the tool, on iPhone/iPad and Android only. Closing it hides it on every page for good (localStorage `lct-home-tip-off`).
+- It's on: Tip Calculator, Unit Converter, Pomodoro Timer, Stopwatch, Countdown Timer (`homeTip: true` in the page module), and Cups to Grams and Oven Temperature (`HOME_TIP` in `build-kitchen.mjs` / `tool-pages.mjs`).

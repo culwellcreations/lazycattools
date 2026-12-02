@@ -15,6 +15,8 @@ export const SITE = 'https://lazycattools.com';
 const CSS_SITE = '/assets/css/site.css?v=5';
 const CSS_TOOL = '/assets/css/tool.css?v=1';
 export const JS_RAND = '/assets/js/rand.js?v=1';
+// The "save to your home screen" tip, on tools people come back to (homeTip: true).
+export const JS_HOME_TIP = '/assets/js/home-tip.js';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const strip = (html) => String(html).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -126,6 +128,7 @@ ${items}
         <p>${a}</p>
       </details>`).join('\n\n');
     const scripts = [JS_RAND, ...s.scripts(t).map(hashed), `tool.js?v=${hash(`${s.marker}/${t.slug}/tool.js`)}`];
+    if (c.homeTip) scripts.push(hashed(JS_HOME_TIP));
 
     return `<!DOCTYPE html>
 <html lang="en">
@@ -156,6 +159,8 @@ ${items}
   <meta name="twitter:image" content="${SITE}/assets/images/og-default.png">
   <link rel="canonical" href="${full}">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">

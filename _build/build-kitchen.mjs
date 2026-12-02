@@ -19,6 +19,7 @@ import { TIME_TOOLS, timeToolUrl } from './time-tools/list.mjs';
 import { PDF_TOOLS, pdfToolUrl } from './pdf-tools/list.mjs';
 import { CALCULATORS, calculatorUrl } from './calculators/list.mjs';
 import { KITCHEN_TOOLS_2 } from './kitchen-tools-2.mjs';
+import { JS_HOME_TIP, hashed } from './section-pages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -29,6 +30,7 @@ const CSS_SITE = '/assets/css/site.css?v=5';
 const CSS_KITCHEN = '/assets/css/kitchen.css?v=5';
 const JS_KITCHEN = '/assets/js/kitchen-converter.js?v=3';
 const JS_RECIPE = '/assets/js/recipe-tools.js?v=2';
+const HOME_TIP = `<script src="${hashed(JS_HOME_TIP)}" defer></script>`;
 
 const ING = DATA.ingredients;
 const GUIDES = loadGuides(ROOT);
@@ -86,6 +88,8 @@ function head({ title, description, path, jsonld }) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="${url}">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -482,6 +486,7 @@ function converterPage() {
     <p class="answer">Type an amount in cups, spoons or grams and pick the ingredient. A cup weighs something different for every ingredient: <strong>1 cup of flour is ${g(ap.gpc)}</strong>, but 1 cup of sugar is ${g(su.gpc)}.</p>
 
     ${converter({ slug: 'all-purpose-flour', amount: '1', unit: 'cup', heading: 'Cups to grams converter' })}
+    ${HOME_TIP}
 ${AD}
     <section class="k-section" aria-labelledby="chart-h">
       <h2 id="chart-h">1 cup in grams</h2>
@@ -702,7 +707,7 @@ for (const section of ['kitchen', 'guides']) {
 
 hubPage();
 converterPage();
-buildToolPages({ K, ING, esc, g, oz, head, FOOT, AD, crumbs, crumbsLd, faqHtml, faqLd, appLd, write, generated, ingUrl, JS_KITCHEN, JS_RECIPE, guidesHtml: guidesListHtml(GUIDES, esc) });
+buildToolPages({ K, ING, esc, g, oz, head, FOOT, AD, crumbs, crumbsLd, faqHtml, faqLd, appLd, write, generated, ingUrl, JS_KITCHEN, JS_RECIPE, HOME_TIP, guidesHtml: guidesListHtml(GUIDES, esc) });
 buildGuidePages({ esc, head, FOOT, AD, crumbs, crumbsLd, write, generated, SITE }, GUIDES);
 ING.forEach(ingredientPage);
 DATA.amounts.grams.forEach(gramsPage);

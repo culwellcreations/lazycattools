@@ -6,7 +6,7 @@
 import { KITCHEN_TOOLS_2, buildKitchenTools2 } from './kitchen-tools-2.mjs';
 
 export function buildToolPages(h) {
-  const { K, ING, esc, g, oz, head, FOOT, AD, crumbs, crumbsLd, faqHtml, faqLd, appLd, write, generated, ingUrl, JS_KITCHEN, JS_RECIPE } = h;
+  const { K, ING, esc, g, oz, head, FOOT, AD, crumbs, crumbsLd, faqHtml, faqLd, appLd, write, generated, ingUrl, JS_KITCHEN, JS_RECIPE, HOME_TIP } = h;
 
   function toolPage({ path, name, metaTitle, description, answer, tool, sections, faqs, scripts, appDesc }) {
     const crumbItems = [['Home', '/'], ['Kitchen', '/kitchen/'], [name, path]];
@@ -266,7 +266,7 @@ ${AD}
       <label class="check"><input type="checkbox" name="fan" checked> Show fan / convection oven setting</label>
       ${resultBox()}
     </form>`,
-    scripts: `<script src="${JS_KITCHEN}" defer></script>`,
+    scripts: `<script src="${JS_KITCHEN}" defer></script>\n    ${HOME_TIP}`,
     sections: `<section class="k-section" aria-labelledby="chart-h">
       <h2 id="chart-h">Oven temperature chart</h2>
       <div class="chart-wrap"><table class="chart">
