@@ -1,0 +1,158 @@
+/* Games pages. Loads after site.css and tool.css; brand tokens come from site.css. */
+
+.gm-game { display: flex; flex-direction: column; gap: 1rem; }
+.gm-label { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+.gm-private { margin-top: 1.25rem; }
+.segmented .seg { white-space: normal; }
+.gm-start { align-self: stretch; min-height: 52px; font-size: 1.05rem; justify-content: center; }
+
+/* The lazy cat, watching from the top of the game. */
+.gm-mascot { display: flex; align-items: center; gap: 0.75rem; }
+.gm-mascot img { width: 72px; height: 36px; flex: none; }
+.gm-mascot-line {
+  position: relative;
+  background: var(--warm-bg); border: 1px solid var(--warm-border); color: var(--warm-text);
+  border-radius: var(--radius); padding: 0.45rem 0.75rem;
+  font-size: 0.88rem; font-weight: 700; line-height: 1.35;
+}
+.gm-mascot-line::before {
+  content: ''; position: absolute; left: -6px; top: 50%; width: 10px; height: 10px;
+  background: var(--warm-bg); border-left: 1px solid var(--warm-border); border-bottom: 1px solid var(--warm-border);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* Score boxes */
+.gm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 0.5rem; margin: 0; }
+.gm-stat { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.45rem 0.6rem; text-align: center; min-width: 0; }
+.gm-stat dt { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--stone); }
+.gm-stat dd { margin: 0; font-size: 1.25rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Win / game over */
+.gm-result { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-align: center; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; }
+.gm-result-text { font-size: 1.1rem; font-weight: 800; color: var(--ink); text-wrap: pretty; }
+.gm-result .btn-primary { min-height: 48px; min-width: 12rem; justify-content: center; }
+.gm-result.is-lost .gm-result-text { color: var(--highlight); }
+
+/* Best score */
+.gm-best { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; border-top: 1px solid var(--border); padding-top: 0.9rem; }
+.gm-best-line { font-weight: 600; color: var(--stone); }
+.gm-best-line strong { color: var(--ink); }
+.gm-reset { min-height: 44px; }
+.gm-device { margin-top: -0.5rem; }
+
+/* ── Memory Match ─────────────────────────────────────────────────────────── */
+.mm-board { display: grid; gap: 0.5rem; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
+.mm-board[data-cols="4"] { --cols: 4; max-width: 30rem; width: 100%; margin: 0 auto; }
+.mm-board[data-cols="6"] { --cols: 6; }
+@media (max-width: 520px) { .mm-board[data-cols="6"] { --cols: 4; } }
+.mm-card {
+  position: relative; aspect-ratio: 3 / 4; padding: 0; border: 0; background: none; cursor: pointer;
+  perspective: 600px; border-radius: var(--radius); font: inherit;
+}
+.mm-card:disabled { cursor: default; }
+.mm-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mm-face {
+  position: absolute; inset: 0; border-radius: var(--radius); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem;
+  transition: transform 0.35s ease;
+}
+.mm-back {
+  background: var(--accent);
+  background-image: radial-gradient(circle at 30% 35%, rgba(255,255,255,.16) 0 3px, transparent 4px), radial-gradient(circle at 70% 65%, rgba(255,255,255,.16) 0 3px, transparent 4px);
+  background-size: 22px 22px;
+  border: 2px solid var(--accent-hover);
+}
+.mm-card:disabled .mm-back { opacity: 0.55; }
+.mm-front { background: var(--surface); border: 2px solid var(--border); transform: rotateY(180deg); }
+.mm-front svg { width: 58%; height: auto; }
+.mm-word { font-size: clamp(0.65rem, 2.6vw, 0.85rem); font-weight: 800; color: var(--ink); }
+.mm-card.is-up .mm-back { transform: rotateY(-180deg); }
+.mm-card.is-up .mm-front { transform: rotateY(0); }
+.mm-card.is-done .mm-front { border-color: #15803D; background: #F0FDF4; }
+.mm-card.is-done .mm-front::after { content: '✓'; position: absolute; top: 4px; right: 7px; font-size: 0.8rem; font-weight: 800; color: #15803D; }
+@media (prefers-reduced-motion: reduce) { .mm-face { transition: none; } }
+
+/* ── Snake ────────────────────────────────────────────────────────────────── */
+.sn-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.6rem; }
+.sn-pause { min-height: 52px; min-width: 7rem; justify-content: center; }
+.sn-wrap { position: relative; width: 100%; max-width: 420px; margin: 0 auto; }
+.sn-board { display: block; width: 100%; aspect-ratio: 1; background: var(--surface); border: 2px solid var(--ink); border-radius: var(--radius-sm); touch-action: none; }
+.sn-overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem;
+  font-size: 1.05rem; font-weight: 700; color: var(--ink); background: rgba(245, 244, 255, 0.82); border-radius: var(--radius-sm); pointer-events: none;
+}
+.sn-overlay[hidden] { display: none; }
+.sn-dpad {
+  display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(3, 56px); gap: 6px;
+  justify-content: center; grid-template-areas: ". up ." "left . right" ". down .";
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+.sn-pad {
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--ink); cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sn-pad:active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sn-pad:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sn-up { grid-area: up; } .sn-down { grid-area: down; } .sn-left { grid-area: left; } .sn-right { grid-area: right; }
+
+/* ── Minesweeper ──────────────────────────────────────────────────────────── */
+.ms-mode-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+.ms-mode .seg { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; }
+.ms-mode .ms-icon { width: 16px; height: 16px; }
+.ms-scroll { overflow: auto; max-width: 100%; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+.ms-board {
+  --cell: 34px;
+  display: grid; grid-template-columns: repeat(var(--cols), var(--cell)); grid-auto-rows: var(--cell);
+  width: max-content; margin: 0 auto; gap: 2px; padding: 2px; background: var(--border); border-radius: var(--radius-sm);
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.ms-cell {
+  display: flex; align-items: center; justify-content: center; padding: 0;
+  border: 0; border-radius: 3px; cursor: pointer; font: inherit; font-weight: 800; font-size: calc(var(--cell) * 0.52);
+  background: #C7D2FE; box-shadow: inset 0 -3px 0 rgba(55, 48, 163, 0.25); color: var(--ink);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.ms-cell:hover { background: #B4C1FD; }
+.ms-cell:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; position: relative; z-index: 1; }
+.ms-cell.is-open { background: var(--surface); box-shadow: none; cursor: default; }
+.ms-cell .ms-icon { width: 70%; height: 70%; }
+.ms-cell.is-flag { color: var(--warm); }
+.ms-cell.is-wrong { background: #FFE4E6; position: relative; }
+.ms-cell.is-wrong::after { content: '✕'; position: absolute; color: var(--highlight); font-size: calc(var(--cell) * 0.7); }
+.ms-cell.is-mine { color: #57534E; }
+.ms-cell.is-boom { background: #FECDD3; color: var(--highlight); }
+.ms-board.is-idle .ms-cell:not(.is-open) { cursor: default; }
+.ms-board.is-idle .ms-cell:hover { background: #C7D2FE; }
+.ms-board.is-flag-mode .ms-cell:not(.is-open) { cursor: cell; }
+/* Numbers have their own color, and the digit itself is always there. */
+.ms-cell.n1 { color: #1D4ED8; } .ms-cell.n2 { color: #15803D; } .ms-cell.n3 { color: #B91C1C; } .ms-cell.n4 { color: #3730A3; }
+.ms-cell.n5 { color: #92400E; } .ms-cell.n6 { color: #0F766E; } .ms-cell.n7 { color: #1C1C1C; } .ms-cell.n8 { color: #57534E; }
+
+/* ── Word Search ──────────────────────────────────────────────────────────── */
+.ws-play { display: grid; grid-template-columns: minmax(0, 1fr) 11rem; gap: 1.25rem; align-items: start; }
+@media (max-width: 640px) { .ws-play { grid-template-columns: minmax(0, 1fr); } }
+.ws-board {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px;
+  width: 100%; max-width: 30rem; margin: 0 auto; aspect-ratio: 1;
+  background: var(--border); padding: 2px; border-radius: var(--radius-sm);
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.ws-board.is-idle { background: var(--border); }
+.ws-cell {
+  display: flex; align-items: center; justify-content: center; padding: 0; min-width: 0;
+  border: 0; border-radius: 3px; background: var(--surface); color: var(--ink);
+  font: inherit; font-weight: 800; font-size: clamp(0.8rem, 3.6vw, 1.15rem); cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ws-board.is-idle .ws-cell { cursor: default; background: #ECEBFF; }
+.ws-cell:focus-visible { outline: 3px solid var(--accent); outline-offset: 0; position: relative; z-index: 1; }
+.ws-cell.is-found { color: var(--ink); }
+.ws-cell.is-sel { background: var(--accent) !important; color: #fff; }
+.ws-cell.is-start { box-shadow: inset 0 0 0 3px var(--accent); }
+.ws-side { display: flex; flex-direction: column; gap: 0.5rem; }
+.ws-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 0.3rem; }
+@media (max-width: 640px) { .ws-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ws-list li { font-weight: 700; color: var(--ink); padding: 0.35rem 0.6rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.ws-list li.is-found { background: var(--hue); color: var(--stone); }
+.ws-list li s { text-decoration-thickness: 2px; }

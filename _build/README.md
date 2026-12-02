@@ -106,6 +106,18 @@ Color Picker, Hex to RGB Converter, Color Palette Generator and Contrast Checker
 - **Build:** `node _build/build-color-tools.mjs`, then `node _build/build-kitchen.mjs` (sitemap).
 - **Test:** `node _build/test-color-tools.mjs` covers the spec's examples, hex parsing, RGB/HSL/HSV round trips, WCAG ratios and thresholds, every harmony (5 distinct colors including the base) and the built pages.
 
+# Games
+
+Memory Match, Snake, Minesweeper and Word Search, at `/games/<slug>/`, with a lazy-cat mascot on each.
+
+- **List:** `_build/games/list.mjs` drives the homepage cards, the "More games" block, the sitemap and `llms.txt`.
+- **Pages:** page text and controls in `_build/games/<slug>.mjs`; the mascot, score boxes, best-score line and privacy lines in `_build/games/shared.mjs`; behavior in `games/<slug>/tool.js`.
+- **Rules:** `assets/js/games.js` (memory deck, snake steps and speed, minesweeper placement and flood fill, word search placement and matching), using `Rand` from `rand.js` for every shuffle and random spot. Word Search themes are in `assets/js/word-search-themes.js` (46 words each, all checked against `wordlist.js`); its filler letters never spell a word on a short blocklist.
+- **Best scores** live only in localStorage (`lct-games-*`): Memory Match fewest moves per level, Snake top score, Minesweeper best time per level. Word Search keeps nothing.
+- **Snake speed:** 160 ms a step, 2% faster per fish, capped at 75 ms (reached at 38 fish).
+- **Build:** `node _build/build-games.mjs`, then `node _build/build-kitchen.mjs` (sitemap).
+- **Test:** `node _build/test-games.mjs` covers the rules (decks, collisions, safe first click, flood fill, every word readable, all 8 directions) and the built pages.
+
 ## Home screen icon and tip
 
 - `site.webmanifest` and `assets/icons/` (apple-touch-icon 180, 192, 512 and a maskable 512) are linked from every page head, next to the favicon. The icons are the cat cropped from `assets/images/lazycatlogo.png` on white. `display` is `browser`, so a saved shortcut opens the page in the normal browser, ads and all.
