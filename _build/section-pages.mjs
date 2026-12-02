@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const SITE = 'https://lazycattools.com';
-const CSS_SITE = '/assets/css/site.css?v=5';
+const CSS_SITE = '/assets/css/site.css?v=6';
 const CSS_TOOL = '/assets/css/tool.css?v=1';
 export const JS_RAND = '/assets/js/rand.js?v=1';
 // The "save to your home screen" tip, on tools people come back to (homeTip: true).

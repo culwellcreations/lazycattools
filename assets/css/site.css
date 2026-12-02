@@ -430,3 +430,19 @@ body {
 }
 .home-tip-close:hover { color: var(--ink); background: var(--bg); }
 .home-tip-close:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* ── Date and time fields on iPhone ─────────────────────────────────────────
+   iOS browsers give date/time inputs a fixed minimum width and centre the
+   value, so they spill out of narrow columns. Let them shrink to their column
+   and line the value up on the left like every other field. */
+
+input[type="date"], input[type="time"], input[type="datetime-local"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+input::-webkit-date-and-time-value { text-align: left; min-height: 1.5em; }
+.field-group, .controls-row > *, .conv-field { min-width: 0; }

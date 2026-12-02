@@ -17,7 +17,7 @@ import { RANDOMIZERS, toolUrl } from './randomizers/list.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://lazycattools.com';
-const CSS_SITE = '/assets/css/site.css?v=5';
+const CSS_SITE = '/assets/css/site.css?v=6';
 const CSS_TOOL = '/assets/css/tool.css?v=1';
 const JS_RAND = '/assets/js/rand.js?v=1';
 
