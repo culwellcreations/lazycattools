@@ -14,10 +14,11 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { RANDOMIZERS, toolUrl } from './randomizers/list.mjs';
+import { breadcrumbs } from './section-pages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://lazycattools.com';
-const CSS_SITE = '/assets/css/site.css?v=6';
+const CSS_SITE = '/assets/css/site.css?v=7';
 const CSS_TOOL = '/assets/css/tool.css?v=1';
 const JS_RAND = '/assets/js/rand.js?v=1';
 
@@ -37,7 +38,7 @@ const HEADER = `  <a class="skip-link" href="#main-content">Skip to main content
   <header class="site-header">
     <div class="site-header-inner">
       <a href="/" class="site-logo" aria-label="Lazy Cat Tools home">
-        <img class="site-logo-icon" src="/assets/images/lazy cat.svg" alt="" aria-hidden="true">
+        <img class="site-logo-icon" src="/assets/images/lazy-cat.png" width="32" height="40" alt="" aria-hidden="true">
         <span class="site-logo-text">Lazy Cat Tools</span>
       </a>
       <nav class="site-nav" aria-label="Main">
@@ -56,7 +57,7 @@ const FOOTER = `  <!-- Ad Slot: Bottom Banner -->
 
   <footer class="site-footer">
     <div class="footer-cat-wrap" aria-hidden="true">
-      <img class="footer-cat-peek" src="/assets/images/lazy cat.svg" alt="" aria-hidden="true">
+      <img class="footer-cat-peek" src="/assets/images/lazy-cat.png" width="64" height="32" alt="" aria-hidden="true">
     </div>
     <div class="site-footer-inner">
       <p>© 2026 Lazy Cat Tools</p>
@@ -87,6 +88,7 @@ ${items}
 
 function page(t, c) {
   const url = SITE + toolUrl(t);
+  const trail = breadcrumbs('Randomizers', 'tools', t.name, toolUrl(t));
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -104,6 +106,7 @@ function page(t, c) {
         '@type': 'FAQPage',
         mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })),
       },
+      trail.ld,
     ],
   };
 
@@ -158,6 +161,8 @@ ${HEADER}
 
 
   <main id="main-content" class="tool-main">
+
+${trail.html}
 
     <div class="tool-header">
       <h1>${esc(c.h1 || t.name)}</h1>

@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const SITE = 'https://lazycattools.com';
-const CSS_SITE = '/assets/css/site.css?v=6';
+const CSS_SITE = '/assets/css/site.css?v=7';
 const CSS_TOOL = '/assets/css/tool.css?v=1';
 export const JS_RAND = '/assets/js/rand.js?v=1';
 // The "save to your home screen" tip, on tools people come back to (homeTip: true).
@@ -22,6 +22,21 @@ export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const strip = (html) => String(html).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 export const hash = (file) => createHash('sha1').update(readFileSync(join(ROOT, file))).digest('hex').slice(0, 8);
 export const hashed = (path) => `${path}?v=${hash(path.replace(/^\//, ''))}`;
+
+// Breadcrumbs for a tool page: Home › Section › Tool. The section links to its
+// part of the homepage. Returns the visible trail and its BreadcrumbList data.
+export function breadcrumbs(sectionName, sectionAnchor, toolName, toolPath) {
+  const html = `    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#${sectionAnchor}">${esc(sectionName)}</a></li><li aria-current="page">${esc(toolName)}</li></ol></nav>`;
+  const ld = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: sectionName, item: `${SITE}/#${sectionAnchor}` },
+      { '@type': 'ListItem', position: 3, name: toolName, item: `${SITE}${toolPath}` },
+    ],
+  };
+  return { html, ld };
+}
 
 export function replaceBlock(text, name, body, file) {
   const re = new RegExp(`(<!-- ${name}:start[^>]*-->)[\\s\\S]*?(<!-- ${name}:end -->)`);
@@ -34,7 +49,7 @@ const HEADER = `  <a class="skip-link" href="#main-content">Skip to main content
   <header class="site-header">
     <div class="site-header-inner">
       <a href="/" class="site-logo" aria-label="Lazy Cat Tools home">
-        <img class="site-logo-icon" src="/assets/images/lazy cat.svg" alt="" aria-hidden="true">
+        <img class="site-logo-icon" src="/assets/images/lazy-cat.png" width="32" height="40" alt="" aria-hidden="true">
         <span class="site-logo-text">Lazy Cat Tools</span>
       </a>
       <nav class="site-nav" aria-label="Main">
@@ -53,7 +68,7 @@ const FOOTER = `  <!-- Ad Slot: Bottom Banner -->
 
   <footer class="site-footer">
     <div class="footer-cat-wrap" aria-hidden="true">
-      <img class="footer-cat-peek" src="/assets/images/lazy cat.svg" alt="" aria-hidden="true">
+      <img class="footer-cat-peek" src="/assets/images/lazy-cat.png" width="64" height="32" alt="" aria-hidden="true">
     </div>
     <div class="site-footer-inner">
       <p>© 2026 Lazy Cat Tools</p>
@@ -103,6 +118,7 @@ ${items}
 
   function page(t, c) {
     const full = SITE + url(t);
+    const trail = breadcrumbs(s.llmsHeading, s.marker, t.name, url(t));
     const faq = c.faq.map(([q, a]) => [q, fill(a)]);
     const ld = {
       '@context': 'https://schema.org',
@@ -121,6 +137,7 @@ ${items}
           '@type': 'FAQPage',
           mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })),
         },
+        trail.ld,
       ],
     };
     const faqHtml = faq.map(([q, a], i) => `      <details${i === 0 ? ' open' : ''}>
@@ -177,6 +194,8 @@ ${HEADER}
 
 
   <main id="main-content" class="tool-main">
+
+${trail.html}
 
     <div class="tool-header">
       <h1>${esc(c.h1 || t.name)}</h1>

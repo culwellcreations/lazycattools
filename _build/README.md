@@ -111,3 +111,11 @@ Color Picker, Hex to RGB Converter, Color Palette Generator and Contrast Checker
 - `site.webmanifest` and `assets/icons/` (apple-touch-icon 180, 192, 512 and a maskable 512) are linked from every page head, next to the favicon. The icons are the cat cropped from `assets/images/lazycatlogo.png` on white. `display` is `browser`, so a saved shortcut opens the page in the normal browser, ads and all.
 - `assets/js/home-tip.js` adds a one-line "save it to your home screen" note under the tool, on iPhone/iPad and Android only. Closing it hides it on every page for good (localStorage `lct-home-tip-off`).
 - It's on: Tip Calculator, Unit Converter, Pomodoro Timer, Stopwatch, Countdown Timer (`homeTip: true` in the page module), and Cups to Grams and Oven Temperature (`HOME_TIP` in `build-kitchen.mjs` / `tool-pages.mjs`).
+
+## Homepage search, featured row, breadcrumbs, logo
+
+- **Search:** `assets/js/home-search.js` filters the homepage cards live (every word typed must start a word in the card's name, description or section). The script link in `index.html` carries a content hash; update it by hand if the script changes.
+- **Featured tools:** the list is `_build/featured.mjs` (seasonal tools go there; swap the December pair after Christmas). `node _build/build-featured.mjs` copies each tool's existing homepage card into the row between `featured:start/end`. `build-kitchen.mjs` runs it at the end, so the featured cards always match.
+- **Breadcrumbs:** `breadcrumbs()` in `section-pages.mjs` gives every section and randomizer tool page "Home › Section › Tool" plus BreadcrumbList data. The five hand-built randomizer pages had theirs added by hand. Kitchen pages and guides already had their own. Styles are in `site.css`.
+- **Logo:** pages use `assets/images/lazy-cat.png` (192 × 96, 12 KB), rendered from `lazy cat.svg` (318 KB, two embedded 2400 px PNGs).
+- **Test:** `node _build/test-site.mjs`.

@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/site.css?v=6">
+  <link rel="stylesheet" href="/assets/css/site.css?v=7">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
   {
@@ -99,6 +99,29 @@
             }
           }
         ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://lazycattools.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Randomizers",
+            "item": "https://lazycattools.com/#tools"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Coin Flip",
+            "item": "https://lazycattools.com/tools/coin-flip/"
+          }
+        ]
       }
     ]
   }
@@ -111,7 +134,7 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a href="/" class="site-logo" aria-label="Lazy Cat Tools home">
-        <img class="site-logo-icon" src="/assets/images/lazy cat.svg" alt="" aria-hidden="true">
+        <img class="site-logo-icon" src="/assets/images/lazy-cat.png" width="32" height="40" alt="" aria-hidden="true">
         <span class="site-logo-text">Lazy Cat Tools</span>
       </a>
       <nav class="site-nav" aria-label="Main">
@@ -125,6 +148,8 @@
 
 
   <main id="main-content" class="tool-main">
+
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#tools">Randomizers</a></li><li aria-current="page">Coin Flip</li></ol></nav>
 
     <div class="tool-header">
       <h1>Flip a Coin</h1>
@@ -265,7 +290,7 @@
 
   <footer class="site-footer">
     <div class="footer-cat-wrap" aria-hidden="true">
-      <img class="footer-cat-peek" src="/assets/images/lazy cat.svg" alt="" aria-hidden="true">
+      <img class="footer-cat-peek" src="/assets/images/lazy-cat.png" width="64" height="32" alt="" aria-hidden="true">
     </div>
     <div class="site-footer-inner">
       <p>© 2026 Lazy Cat Tools</p>

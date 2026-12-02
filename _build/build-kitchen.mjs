@@ -21,13 +21,14 @@ import { CALCULATORS, calculatorUrl } from './calculators/list.mjs';
 import { COLOR_TOOLS, colorToolUrl } from './color-tools/list.mjs';
 import { KITCHEN_TOOLS_2 } from './kitchen-tools-2.mjs';
 import { JS_HOME_TIP, hashed } from './section-pages.mjs';
+import { buildFeatured } from './build-featured.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 const K = require(join(ROOT, 'assets/js/kitchen-converter.js'));
 const DATA = JSON.parse(readFileSync(join(ROOT, '_build/kitchen/ingredients.json'), 'utf8'));
 const SITE = 'https://lazycattools.com';
-const CSS_SITE = '/assets/css/site.css?v=6';
+const CSS_SITE = '/assets/css/site.css?v=7';
 const CSS_KITCHEN = '/assets/css/kitchen.css?v=5';
 const JS_KITCHEN = '/assets/js/kitchen-converter.js?v=3';
 const JS_RECIPE = '/assets/js/recipe-tools.js?v=2';
@@ -107,7 +108,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonld }, null, 2
   <header class="site-header">
     <div class="site-header-inner">
       <a href="/" class="site-logo" aria-label="Lazy Cat Tools home">
-        <img class="site-logo-icon" src="/assets/images/lazy cat.svg" alt="" aria-hidden="true">
+        <img class="site-logo-icon" src="/assets/images/lazy-cat.png" width="32" height="40" alt="" aria-hidden="true">
         <span class="site-logo-text">Lazy Cat Tools</span>
       </a>
       <nav class="site-nav" aria-label="Main">
@@ -124,7 +125,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonld }, null, 2
 const FOOT = `
   <footer class="site-footer">
     <div class="footer-cat-wrap" aria-hidden="true">
-      <img class="footer-cat-peek" src="/assets/images/lazy cat.svg" alt="" aria-hidden="true">
+      <img class="footer-cat-peek" src="/assets/images/lazy-cat.png" width="64" height="32" alt="" aria-hidden="true">
     </div>
     <div class="site-footer-inner">
       <p>© 2026 Lazy Cat Tools</p>
@@ -717,4 +718,5 @@ DATA.amounts.cups.forEach(cupsPage);
 sitemap();
 llms();
 homeKitchen();
+buildFeatured(); // the featured row copies cards from the sections above, so it runs last
 console.log(`Built ${generated.length} kitchen + guide pages; sitemap has ${generated.length + 5 + RANDOMIZERS.length + WORD_GAMES.length + IMAGE_TOOLS.length + PDF_TOOLS.length + TIME_TOOLS.length + CALCULATORS.length + COLOR_TOOLS.length} URLs.`);

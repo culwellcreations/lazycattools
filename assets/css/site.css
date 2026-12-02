@@ -91,6 +91,7 @@ body {
 .site-logo-icon {
   width: 32px;
   height: 40px;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
@@ -195,7 +196,7 @@ body {
   margin-top: -1px;
 }
 
-.footer-cat-peek { width: 64px; display: block; }
+.footer-cat-peek { width: 64px; height: 32px; display: block; }
 
 .site-footer-inner {
   padding-top: 1rem;
@@ -446,3 +447,12 @@ input[type="date"], input[type="time"], input[type="datetime-local"] {
 }
 input::-webkit-date-and-time-value { text-align: left; min-height: 1.5em; }
 .field-group, .controls-row > *, .conv-field { min-width: 0; }
+
+/* ── Breadcrumbs (Home › Section › Tool) ─────────────────────────────────── */
+.crumbs { font-size: 0.8rem; color: var(--stone); margin-bottom: 1rem; }
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; }
+.crumbs li + li::before { content: '›'; margin-right: 0.35rem; color: var(--border); }
+.crumbs a { color: var(--stone); text-decoration: none; }
+.crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.crumbs [aria-current="page"] { color: var(--ink); font-weight: 600; }
+.tool-main > .crumbs { width: 100%; }
