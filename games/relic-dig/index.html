@@ -34,7 +34,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/site.css?v=7">
   <link rel="stylesheet" href="/assets/css/tool.css?v=1">
-  <link rel="stylesheet" href="/assets/css/games.css?v=d237ef74">
+  <link rel="stylesheet" href="/assets/css/games.css?v=aae45cf3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -102,10 +102,42 @@
           },
           {
             "@type": "Question",
+            "name": "What is the Daily Dig?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One dig site a day, the same for everyone, with one try. Pick Daily Dig above the board. You can share how you did without giving away where the relics are."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the museum?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A shelf of every relic you've dug up, with how many times you've found each one and any rare ones. There are seven relics to collect, and three of them only turn up in the Daily Dig."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a rare relic?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "About 1 relic in 20 is a rare one. It sparkles when you dig it up and gets its own count in your museum. It plays the same as a normal one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there sound?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, but it's off unless you switch it on with the Sound button under the board."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Is my best score saved anywhere?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Only on this device, in your browser. It's never sent anywhere, and Reset best score clears it."
+              "text": "Your best score, museum and Daily Dig results are kept only on this device, in your browser. They're never sent anywhere."
             }
           },
           {
@@ -177,13 +209,17 @@
     <div class="tool-card">
       <section class="gm-game rd-game" aria-label="Relic Dig">
       
-      <div class="gm-mascot rd-mascot">
-        <span class="rd-digger" aria-hidden="true">
-          <img src="/assets/images/lazy-cat.png" width="72" height="36" alt="">
-          <svg class="rd-hat" viewBox="0 0 40 22"><ellipse cx="20" cy="18" rx="19" ry="3.5" fill="#B45309"/><path d="M8 18c0-9 5-15 12-15s12 6 12 15Z" fill="#D97706"/><path d="M8.5 14h23" stroke="#78350F" stroke-width="2.4"/></svg>
-          <svg class="rd-pick" viewBox="0 0 40 40"><path d="M8 34 28 12" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/><path d="M14 6c8-1 16 3 20 11-6-4-12-6-20-6Z" fill="#64748B"/><path d="M14 6c8-1 16 3 20 11" stroke="#334155" stroke-width="1.5" fill="none"/></svg>
-        </span>
+      <div class="gm-mascot">
+        <img src="/assets/images/lazy-cat.png" width="72" height="36" alt="" aria-hidden="true">
         <p class="gm-mascot-line" id="rd-cat">Press Start. I'll supervise the digging.</p>
+      </div>
+      
+      <div class="field-group">
+        <span class="gm-label" id="rd-mode-label">Game</span>
+        <div class="segmented" id="rd-mode" role="group" aria-labelledby="rd-mode-label">
+          <button type="button" class="seg" data-value="levels" aria-pressed="true">Levels 1 to 3</button>
+          <button type="button" class="seg" data-value="daily" aria-pressed="false">Daily Dig</button>
+        </div>
       </div>
       
       <dl class="gm-stats">
@@ -202,16 +238,30 @@
           <p class="gm-result-text" id="rd-result-text"></p>
           <p class="rd-result-score" id="rd-result-score"></p>
           <button type="button" class="btn-primary" id="rd-next">Next level</button>
+          <button type="button" class="btn-primary" id="rd-share" hidden>Share result</button>
+          <p class="rd-share-note" id="rd-share-note" role="status"></p>
+          <pre class="rd-share-text" id="rd-share-text" hidden></pre>
         </div>
-        <button type="button" class="btn-secondary rd-restart" id="rd-restart" hidden>Restart level</button>
+        <div class="rd-buttons">
+          <button type="button" class="btn-secondary rd-restart" id="rd-restart" hidden>Restart level</button>
+          <button type="button" class="btn-secondary rd-sound" id="rd-sound" aria-pressed="false">Sound: off</button>
+        </div>
         <div class="gm-best">
           <p class="gm-best-line">Furthest level: <strong id="rd-best-level">none yet</strong><br>Highest total score: <strong id="rd-best-score">none yet</strong></p>
           <button type="button" class="btn-secondary gm-reset" id="rd-best-reset">Reset best score</button>
         </div>
-        <p class="field-note gm-device">Your best score lives only on this device, in this browser. It's never sent anywhere.</p>
+        <div class="rd-museum">
+          <div class="rd-museum-head">
+            <h2 class="rd-museum-title">Your museum</h2>
+            <p class="rd-museum-count" id="rd-museum-count">0 of 7 relics found</p>
+          </div>
+          <ul class="rd-shelf" id="rd-shelf" aria-label="Relics in your museum"></ul>
+          <button type="button" class="btn-secondary gm-reset" id="rd-museum-reset">Empty museum</button>
+        </div>
+        <p class="field-note gm-device">Your best score, museum and Daily Dig results live only on this device, in this browser. They're never sent anywhere.</p>
       </section>
       <p class="visually-hidden" id="rd-announce" aria-live="polite"></p>
-      <p class="field-note gm-private">Nothing you do in this game is sent anywhere. It all runs right here in your browser, and the only thing kept is your best score, on this device.</p>
+      <p class="field-note gm-private">Nothing you do in this game is sent anywhere. It all runs right here in your browser, and the only thing kept is your best score, museum and Daily Dig results, on this device.</p>
     </div>
 
   </main>
@@ -241,6 +291,9 @@
         <li><strong>Ancient Sword:</strong> a straight line of 4 tiles, lying either upright or on its side. The outline at the top shows which.</li>
         <li><strong>Ancient Key:</strong> an L shape, 4 tiles. The ring is at the top and the teeth stick out to the right at the bottom.</li>
         <li><strong>Golden Horseshoe:</strong> a U shape lying on its side, open to the left, 5 tiles.</li>
+        <li><strong>Clay Amphora</strong> (Daily Dig only): a plus shape, 5 tiles. A neck at the top, a handle on each side and a foot at the bottom.</li>
+        <li><strong>Silver Goblet</strong> (Daily Dig only): a T shape, 5 tiles. A wide cup across the top on a 2-tile stem.</li>
+        <li><strong>Fossil Bone</strong> (Daily Dig only): a straight line of 3 tiles, upright or on its side.</li>
       </ul>
       
       <h2>Levels, picks and scoring</h2>
@@ -252,6 +305,22 @@
       <p>A level's score is 100 points for each relic tile plus 50 points for each pick left over, and your total adds up across the levels. Clear Level 3 and you start again at Level 1 with new layouts. Run out of picks and the level shows where the relics were; <strong>Try again</strong> gives you the same level with a fresh layout, and you keep the points from the levels you've already cleared.</p>
       <p>Your furthest level and highest total score are kept in your browser on this device only. <strong>Reset best score</strong> clears them.</p>
       
+      <h2>The Daily Dig</h2>
+      <p>Switch to <strong>Daily Dig</strong> above the board for one dig site a day, the same for everyone. It's an 8 × 8 site with 3 relics picked from all seven, and you get 2 more picks than there are relic tiles, plus the usual +3 for each relic you finish.</p>
+      <ul>
+        <li><strong>One try a day.</strong> If you close the page halfway, you carry on where you were when you come back. A new dig opens at midnight, your time.</li>
+        <li><strong>Share your result.</strong> The share line says how you did and shows the order of your digs (🟨 relic, 🟫 dirt), but never where the relics are, so it won't spoil the dig for anyone else.</li>
+        <li><strong>Win streak.</strong> Win the Daily Dig on days in a row to build a streak.</li>
+        <li><strong>Three relics only turn up here:</strong> the Clay Amphora, the Silver Goblet and the Fossil Bone.</li>
+      </ul>
+      
+      <h2>Your museum</h2>
+      <p>Every relic you dig up all the way goes on your museum shelf, below the game, with a count of how many times you've found it. Relics you haven't found yet show as a dark outline. About 1 relic in 20 is a <strong>rare</strong> one that sparkles when you dig it up, and the museum keeps count of those too. Can you find all seven, and a rare one of each?</p>
+      <p>The museum lives in your browser on this device only. <strong>Empty museum</strong> clears it.</p>
+      
+      <h2>Sound</h2>
+      <p>Sound is off unless you switch it on. Tap <strong>Sound: off</strong> under the board to hear a thud and crunch for each dig, a clink when you hit a relic and a little fanfare when you finish one. On an iPhone, the ring/silent switch can mute it.</p>
+      
       <h2>Ways to play it</h2>
       <ul>
         <li><strong>A thinking puzzle break.</strong> Each level takes a few minutes.</li>
@@ -260,7 +329,7 @@
       </ul>
       
       <h2>Everything runs in your browser</h2>
-      <p>This game is plain JavaScript that runs on the page, on your own device. There's no account to make and nothing is sent to a server. The only thing kept is your best score, in your browser's own storage on this device. Tap <strong>Reset</strong> to clear it.</p>
+      <p>This game is plain JavaScript that runs on the page, on your own device. There's no account to make and nothing is sent to a server. The only thing kept is your best score, museum and Daily Dig results, in your browser's own storage on this device. Tap <strong>Reset</strong> to clear it.</p>
 
       <h2>Frequently Asked Questions</h2>
 
@@ -290,8 +359,28 @@
       </details>
 
       <details>
+        <summary>What is the Daily Dig?</summary>
+        <p>One dig site a day, the same for everyone, with one try. Pick Daily Dig above the board. You can share how you did without giving away where the relics are.</p>
+      </details>
+
+      <details>
+        <summary>What is the museum?</summary>
+        <p>A shelf of every relic you've dug up, with how many times you've found each one and any rare ones. There are seven relics to collect, and three of them only turn up in the Daily Dig.</p>
+      </details>
+
+      <details>
+        <summary>What is a rare relic?</summary>
+        <p>About 1 relic in 20 is a rare one. It sparkles when you dig it up and gets its own count in your museum. It plays the same as a normal one.</p>
+      </details>
+
+      <details>
+        <summary>Is there sound?</summary>
+        <p>Yes, but it's off unless you switch it on with the Sound button under the board.</p>
+      </details>
+
+      <details>
         <summary>Is my best score saved anywhere?</summary>
-        <p>Only on this device, in your browser. It's never sent anywhere, and Reset best score clears it.</p>
+        <p>Your best score, museum and Daily Dig results are kept only on this device, in your browser. They're never sent anywhere.</p>
       </details>
 
       <details>
@@ -339,7 +428,7 @@
 
   <script src="/assets/js/rand.js?v=1"></script>
   <script src="/assets/js/games.js?v=1b7bb5ca"></script>
-  <script src="/assets/js/relic-dig.js?v=797bfc8f"></script>
-  <script src="tool.js?v=ca89df95"></script>
+  <script src="/assets/js/relic-dig.js?v=a963d152"></script>
+  <script src="tool.js?v=9b57f691"></script>
 </body>
 </html>

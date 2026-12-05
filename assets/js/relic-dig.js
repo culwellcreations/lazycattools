@@ -17,7 +17,12 @@
     sword: { id: 'sword', name: 'Ancient Sword', cells: [[0, 0], [0, 1], [0, 2], [0, 3]], turns: true }, // upright or on its side
     key: { id: 'key', name: 'Ancient Key', cells: [[0, 0], [0, 1], [0, 2], [1, 2]] },
     horseshoe: { id: 'horseshoe', name: 'Golden Horseshoe', cells: [[0, 0], [0, 2], [1, 0], [1, 1], [1, 2]] },
+    // These three turn up only in the Daily Dig.
+    amphora: { id: 'amphora', name: 'Clay Amphora', cells: [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2]], daily: true }, // neck, body with two handles, foot
+    goblet: { id: 'goblet', name: 'Silver Goblet', cells: [[0, 0], [1, 0], [2, 0], [1, 1], [1, 2]], daily: true }, // wide cup on a stem
+    bone: { id: 'bone', name: 'Fossil Bone', cells: [[0, 0], [0, 1], [0, 2]], turns: true, daily: true },
   };
+  const RELIC_IDS = Object.keys(RELICS);
 
   // ── The levels ─────────────────────────────────────────────────────────────
   const LEVELS = [
@@ -25,6 +30,10 @@
     { number: 2, size: 8, relics: ['coin', 'key', 'sword'], picks: 14 },
     { number: 3, size: 10, relics: ['coin', 'key', 'sword', 'horseshoe'], picks: 18 },
   ];
+  // The Daily Dig: one 8 × 8 site a day, the same for everyone, with 3 relics
+  // drawn from all of them and 2 picks more than the relic tiles (like Level 2).
+  const DAILY = { size: 8, relics: 3, extraPicks: 2, first: '2026-12-05' };
+  const RARE_ODDS = 20; // about 1 relic in 20 is a rare, gleaming one
   const BONUS_PICKS = 3; // for each relic fully uncovered
   const POINTS_PER_TILE = 100; // per relic tile found
   const POINTS_PER_PICK = 50; // per pick left when the level is won
@@ -79,7 +88,8 @@
         const tiles = spots[rng.int(spots.length)];
         const k = placed.length;
         tiles.forEach((t) => { owner[t] = k; blocked.add(t); around(t, size).forEach((n) => blocked.add(n)); });
-        placed.push({ id, name: relic.name, shape, sideways, tiles, found: tiles.map(() => false), done: false });
+        const rare = rng.int(RARE_ODDS) === 0;
+        placed.push({ id, name: relic.name, shape, sideways, rare, tiles, found: tiles.map(() => false), done: false });
       }
       if (ok) return { owner, relics: placed };
     }
@@ -88,7 +98,9 @@
 
   // ── A level ────────────────────────────────────────────────────────────────
   function newLevel(levelIndex, rng = cryptoRng) {
-    const L = LEVELS[levelIndex];
+    return makeLevel(LEVELS[levelIndex], levelIndex, rng);
+  }
+  function makeLevel(L, levelIndex, rng) {
     const { owner, relics } = placeRelics(L.size, L.relics, rng);
     const near = owner.map((_, i) => around(i, L.size).reduce((n, j) => n + (owner[j] != null ? 1 : 0), 0));
     return {
@@ -134,6 +146,32 @@
     return out;
   }
 
+  // ── The Daily Dig ──────────────────────────────────────────────────────────
+  // A repeatable random sequence from a text seed (the date), so every player
+  // gets the same dig on the same day without any server.
+  function seededRng(text) {
+    let h = 1779033703 ^ text.length;
+    for (let i = 0; i < text.length; i++) { h = Math.imul(h ^ text.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+    let a = h >>> 0;
+    const next = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    return { int: (n) => Math.floor(next() * n) };
+  }
+  // "2026-12-05" for a Date, in the player's own time zone.
+  const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  // Dig #1 is the first day; counts calendar days, so clock changes don't matter.
+  const dailyNumber = (key) => Math.round((Date.UTC(...key.split('-').map((n, i) => Number(n) - (i === 1 ? 1 : 0))) - Date.UTC(2026, 11, 5)) / 86400000) + 1;
+  function dailyLevel(key) {
+    const rng = seededRng(`relic-dig-daily-${key}`);
+    const pool = RELIC_IDS.slice();
+    for (let i = pool.length - 1; i > 0; i--) { const j = rng.int(i + 1); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    // Bigger relics first, so placement on the 8 × 8 site always works.
+    const ids = pool.slice(0, DAILY.relics).sort((a, b) => RELICS[b].cells.length - RELICS[a].cells.length);
+    const tiles = ids.reduce((n, id) => n + RELICS[id].cells.length, 0);
+    const s = makeLevel({ number: dailyNumber(key), size: DAILY.size, relics: ids, picks: tiles + DAILY.extraPicks }, -1, rng);
+    s.daily = key;
+    return s;
+  }
+
   // Score for a won level: 100 per relic tile plus 50 per pick left.
   const levelScore = (s) => (s.status === 'won' ? s.pieceTotal * POINTS_PER_TILE + s.picks * POINTS_PER_PICK : 0);
   const maxPicks = (levelIndex) => LEVELS[levelIndex].picks + LEVELS[levelIndex].relics.length * BONUS_PICKS;
@@ -148,7 +186,7 @@
     return run.level;
   }
 
-  const api = { RELICS, LEVELS, BONUS_PICKS, POINTS_PER_TILE, POINTS_PER_PICK, shapeFor, bounds, around, placeRelics, newLevel, dig, levelScore, maxPicks, newRun, advance };
+  const api = { RELICS, RELIC_IDS, LEVELS, DAILY, RARE_ODDS, seededRng, dayKey, dailyNumber, dailyLevel, BONUS_PICKS, POINTS_PER_TILE, POINTS_PER_PICK, shapeFor, bounds, around, placeRelics, newLevel, dig, levelScore, maxPicks, newRun, advance };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.RelicDig = api;
 })(typeof window !== 'undefined' ? window : globalThis);

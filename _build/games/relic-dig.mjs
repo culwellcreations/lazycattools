@@ -1,16 +1,4 @@
-import { stats, PRIVATE_NOTE, PRIVATE_SECTION } from './shared.mjs';
-
-// The lazy cat as an archaeologist: the usual sleeping cat, plus an explorer's
-// hat and a pickaxe it has no intention of using.
-const DIGGER = `
-<div class="gm-mascot rd-mascot">
-  <span class="rd-digger" aria-hidden="true">
-    <img src="/assets/images/lazy-cat.png" width="72" height="36" alt="">
-    <svg class="rd-hat" viewBox="0 0 40 22"><ellipse cx="20" cy="18" rx="19" ry="3.5" fill="#B45309"/><path d="M8 18c0-9 5-15 12-15s12 6 12 15Z" fill="#D97706"/><path d="M8.5 14h23" stroke="#78350F" stroke-width="2.4"/></svg>
-    <svg class="rd-pick" viewBox="0 0 40 40"><path d="M8 34 28 12" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/><path d="M14 6c8-1 16 3 20 11-6-4-12-6-20-6Z" fill="#64748B"/><path d="M14 6c8-1 16 3 20 11" stroke="#334155" stroke-width="1.5" fill="none"/></svg>
-  </span>
-  <p class="gm-mascot-line" id="rd-cat">Press Start. I'll supervise the digging.</p>
-</div>`;
+import { mascot, segmented, stats, PRIVATE_NOTE, PRIVATE_SECTION } from './shared.mjs';
 
 export default {
   title: 'Relic Dig Game | Dig Up Hidden Relics, Free | Lazy Cat Tools',
@@ -21,7 +9,8 @@ export default {
 
   tool: `
 <section class="gm-game rd-game" aria-label="Relic Dig">
-${DIGGER}
+${mascot('rd', 'Press Start. I\'ll supervise the digging.')}
+${segmented('rd-mode', 'Game', [['levels', 'Levels 1 to 3', true], ['daily', 'Daily Dig']])}
 ${stats([['rd-level', 'Level', '1'], ['rd-picks', 'Picks left', '10'], ['rd-score', 'Score', '0']])}
   <p class="rd-toast" id="rd-toast" role="status" aria-live="polite"></p>
   <div class="rd-relics" id="rd-relics" aria-label="Relics to find"></div>
@@ -34,16 +23,30 @@ ${stats([['rd-level', 'Level', '1'], ['rd-picks', 'Picks left', '10'], ['rd-scor
     <p class="gm-result-text" id="rd-result-text"></p>
     <p class="rd-result-score" id="rd-result-score"></p>
     <button type="button" class="btn-primary" id="rd-next">Next level</button>
+    <button type="button" class="btn-primary" id="rd-share" hidden>Share result</button>
+    <p class="rd-share-note" id="rd-share-note" role="status"></p>
+    <pre class="rd-share-text" id="rd-share-text" hidden></pre>
   </div>
-  <button type="button" class="btn-secondary rd-restart" id="rd-restart" hidden>Restart level</button>
+  <div class="rd-buttons">
+    <button type="button" class="btn-secondary rd-restart" id="rd-restart" hidden>Restart level</button>
+    <button type="button" class="btn-secondary rd-sound" id="rd-sound" aria-pressed="false">Sound: off</button>
+  </div>
   <div class="gm-best">
     <p class="gm-best-line">Furthest level: <strong id="rd-best-level">none yet</strong><br>Highest total score: <strong id="rd-best-score">none yet</strong></p>
     <button type="button" class="btn-secondary gm-reset" id="rd-best-reset">Reset best score</button>
   </div>
-  <p class="field-note gm-device">Your best score lives only on this device, in this browser. It's never sent anywhere.</p>
+  <div class="rd-museum">
+    <div class="rd-museum-head">
+      <h2 class="rd-museum-title">Your museum</h2>
+      <p class="rd-museum-count" id="rd-museum-count">0 of 7 relics found</p>
+    </div>
+    <ul class="rd-shelf" id="rd-shelf" aria-label="Relics in your museum"></ul>
+    <button type="button" class="btn-secondary gm-reset" id="rd-museum-reset">Empty museum</button>
+  </div>
+  <p class="field-note gm-device">Your best score, museum and Daily Dig results live only on this device, in this browser. They're never sent anywhere.</p>
 </section>
 <p class="visually-hidden" id="rd-announce" aria-live="polite"></p>
-${PRIVATE_NOTE('best score')}`,
+${PRIVATE_NOTE('best score, museum and Daily Dig results')}`,
 
   content: `
 <h2>How to play Relic Dig</h2>
@@ -64,6 +67,9 @@ ${PRIVATE_NOTE('best score')}`,
   <li><strong>Ancient Sword:</strong> a straight line of 4 tiles, lying either upright or on its side. The outline at the top shows which.</li>
   <li><strong>Ancient Key:</strong> an L shape, 4 tiles. The ring is at the top and the teeth stick out to the right at the bottom.</li>
   <li><strong>Golden Horseshoe:</strong> a U shape lying on its side, open to the left, 5 tiles.</li>
+  <li><strong>Clay Amphora</strong> (Daily Dig only): a plus shape, 5 tiles. A neck at the top, a handle on each side and a foot at the bottom.</li>
+  <li><strong>Silver Goblet</strong> (Daily Dig only): a T shape, 5 tiles. A wide cup across the top on a 2-tile stem.</li>
+  <li><strong>Fossil Bone</strong> (Daily Dig only): a straight line of 3 tiles, upright or on its side.</li>
 </ul>
 
 <h2>Levels, picks and scoring</h2>
@@ -75,13 +81,29 @@ ${PRIVATE_NOTE('best score')}`,
 <p>A level's score is 100 points for each relic tile plus 50 points for each pick left over, and your total adds up across the levels. Clear Level 3 and you start again at Level 1 with new layouts. Run out of picks and the level shows where the relics were; <strong>Try again</strong> gives you the same level with a fresh layout, and you keep the points from the levels you've already cleared.</p>
 <p>Your furthest level and highest total score are kept in your browser on this device only. <strong>Reset best score</strong> clears them.</p>
 
+<h2>The Daily Dig</h2>
+<p>Switch to <strong>Daily Dig</strong> above the board for one dig site a day, the same for everyone. It's an 8 × 8 site with 3 relics picked from all seven, and you get 2 more picks than there are relic tiles, plus the usual +3 for each relic you finish.</p>
+<ul>
+  <li><strong>One try a day.</strong> If you close the page halfway, you carry on where you were when you come back. A new dig opens at midnight, your time.</li>
+  <li><strong>Share your result.</strong> The share line says how you did and shows the order of your digs (🟨 relic, 🟫 dirt), but never where the relics are, so it won't spoil the dig for anyone else.</li>
+  <li><strong>Win streak.</strong> Win the Daily Dig on days in a row to build a streak.</li>
+  <li><strong>Three relics only turn up here:</strong> the Clay Amphora, the Silver Goblet and the Fossil Bone.</li>
+</ul>
+
+<h2>Your museum</h2>
+<p>Every relic you dig up all the way goes on your museum shelf, below the game, with a count of how many times you've found it. Relics you haven't found yet show as a dark outline. About 1 relic in 20 is a <strong>rare</strong> one that sparkles when you dig it up, and the museum keeps count of those too. Can you find all seven, and a rare one of each?</p>
+<p>The museum lives in your browser on this device only. <strong>Empty museum</strong> clears it.</p>
+
+<h2>Sound</h2>
+<p>Sound is off unless you switch it on. Tap <strong>Sound: off</strong> under the board to hear a thud and crunch for each dig, a clink when you hit a relic and a little fanfare when you finish one. On an iPhone, the ring/silent switch can mute it.</p>
+
 <h2>Ways to play it</h2>
 <ul>
   <li><strong>A thinking puzzle break.</strong> Each level takes a few minutes.</li>
   <li><strong>A game for kids who like digging games.</strong> Every relic piece shows part of a picture, and every clue is a plain number.</li>
   <li><strong>A Minesweeper-style puzzle with a treasure at the end.</strong> If you like reading the numbers, try <a href="/games/minesweeper/">Minesweeper</a> too.</li>
 </ul>
-${PRIVATE_SECTION('best score')}`,
+${PRIVATE_SECTION('best score, museum and Daily Dig results')}`,
 
   faq: [
     ['How do I play?', 'Press Start and tap tiles to break them, one pick each. Dig up every piece of every relic shown at the top before your picks run out. Numbers on dirt tiles tell you how close the relics are.'],
@@ -89,7 +111,11 @@ ${PRIVATE_SECTION('best score')}`,
     ['What are the pictures at the top?', 'The relics hidden in this level, drawn in the shape and direction they\'re buried. Each one is faded until you dig it up, fills in piece by piece as you find it, and has "2 of 4 found" written under it.'],
     ['How do I get more picks?', 'Finish a whole relic. Each completed relic earns +3 picks straight away. Finding single pieces doesn\'t earn extra picks.'],
     ['What happens when I run out of picks?', 'The level ends and shows where the relics were, so you can see what you missed. Try again gives you the same level with a new layout.'],
-    ['Is my best score saved anywhere?', 'Only on this device, in your browser. It\'s never sent anywhere, and Reset best score clears it.'],
+    ['What is the Daily Dig?', 'One dig site a day, the same for everyone, with one try. Pick Daily Dig above the board. You can share how you did without giving away where the relics are.'],
+    ['What is the museum?', 'A shelf of every relic you\'ve dug up, with how many times you\'ve found each one and any rare ones. There are seven relics to collect, and three of them only turn up in the Daily Dig.'],
+    ['What is a rare relic?', 'About 1 relic in 20 is a rare one. It sparkles when you dig it up and gets its own count in your museum. It plays the same as a normal one.'],
+    ['Is there sound?', 'Yes, but it\'s off unless you switch it on with the Sound button under the board.'],
+    ['Is my best score saved anywhere?', 'Your best score, museum and Daily Dig results are kept only on this device, in your browser. They\'re never sent anywhere.'],
     ['Do I need an account?', 'No. There\'s nothing to sign up for or install.'],
   ],
 };

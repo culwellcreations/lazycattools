@@ -121,8 +121,13 @@ Memory Match, Snake, Minesweeper and Word Search, at `/games/<slug>/`, with a la
 ## Relic Dig (game 5)
 
 - **Engine:** `assets/js/relic-dig.js` holds every rule (relic shapes, levels, placement, hint numbers, picks, +3 bonus picks, scoring, runs). It has no page, storage or network code (the test checks), so a future app can reuse it unchanged. Level picks, bonus and points are constants at the top.
-- **Page:** `_build/games/relic-dig.mjs` (text, archaeologist mascot) and `games/relic-dig/tool.js` (drawing and taps). Best results (`lct-games-relic-dig-level`, `-score`) live only in localStorage.
-- **Tests:** `node _build/test-relic-dig.mjs` (engine). **Balance:** `node _build/sim-relic-dig.mjs [games] [picks,e.g. 13,18,24]` plays thousands of levels with a careful player, a sensible player and random taps and prints win rates. With 10/14/18 picks: careful ~99/99/95%, sensible ~33/9/1%, random 0%.
+- **Relics:** 7 in `RELICS`. Levels use Coin Hoard, Ancient Sword, Ancient Key, Golden Horseshoe; Clay Amphora, Silver Goblet and Fossil Bone (`daily: true`) only appear in the Daily Dig. About 1 in 20 placed relics is rare (`RARE_ODDS`), which only changes the look.
+- **Pictures:** `ART` in `tool.js` draws each relic at 100 units per tile in its own box; a broken tile shows its 100 × 100 window (`slice`), so the picture runs across tiles. Sideways relics swap x and y with `matrix(0 1 1 0 0 0)`, the same as the engine. A new relic needs a shape in the engine and art that fills exactly those tiles.
+- **Daily Dig:** `dailyLevel(dayKey)` seeds the layout from the local date (`seededRng`), so everyone gets the same site with no server: 8 × 8, 3 different relics from all 7, picks = relic tiles + 2. Dig #1 is 2026-12-05. The page saves today's dig order (`lct-games-relic-dig-daily`) and replays it on load, so a reload carries on and there's one try a day; results go in `-daily-log` for the win streak. The share text shows the dig order (🟨/🟫), never positions.
+- **Museum:** `lct-games-relic-dig-museum` counts each relic fully dug up (and rare ones), in either mode.
+- **Sound:** Web Audio, generated on the spot (no files), off by default; the on/off choice is kept in `-sound`.
+- **Page:** `_build/games/relic-dig.mjs` (text, plain cat mascot) and `games/relic-dig/tool.js` (drawing, taps, Daily Dig, museum, sound). Best results (`lct-games-relic-dig-level`, `-score`) and everything above live only in localStorage.
+- **Tests:** `node _build/test-relic-dig.mjs` (engine). **Balance:** `node _build/sim-relic-dig.mjs [games] [picks,e.g. 13,18,24]` plays thousands of levels with a careful player, a sensible player and random taps and prints win rates. With 10/14/18 picks: careful ~99/99/95%, sensible ~33/9/1%, random 0%. `DAILY=1` runs Daily Digs instead (careful 100%, sensible ~11%, close to Level 2).
 
 ## Home screen icon and tip
 

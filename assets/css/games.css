@@ -160,10 +160,6 @@
 .ws-list li s { text-decoration-thickness: 2px; }
 
 /* ── Relic Dig ────────────────────────────────────────────────────────────── */
-.rd-digger { position: relative; display: block; width: 72px; height: 36px; flex: none; }
-.rd-digger img { width: 72px; height: 36px; }
-.rd-hat { position: absolute; left: 1px; top: -9px; width: 26px; height: 15px; transform: rotate(-14deg); }
-.rd-pick { position: absolute; right: -10px; top: -14px; width: 26px; height: 26px; }
 .rd-game .gm-stats .gm-stat:nth-child(2) dd { font-size: 1.9rem; line-height: 1.1; }
 .rd-game .gm-stat.is-low { border-color: var(--highlight); background: #FFF1F2; }
 .rd-game .gm-stat.is-low dd { color: var(--highlight); }
@@ -190,6 +186,9 @@
 .rd-edge { fill: none; stroke: var(--stone); stroke-width: 6; stroke-dasharray: 14 10; }
 .rd-edge.is-found { stroke: #57381F; stroke-width: 4; stroke-dasharray: none; opacity: 0.35; }
 .rd-edge.is-missed { stroke: var(--highlight); }
+.rd-silhouette { filter: brightness(0); opacity: 0.16; }
+.rd-relic.is-rare { border-color: #CA8A04; background: #FEF9C3; }
+.rd-pic { display: block; }
 .rd-relic-name { font-size: 0.8rem; font-weight: 800; color: var(--ink); text-align: center; line-height: 1.2; }
 .rd-relic-count { font-size: 0.75rem; font-weight: 600; color: var(--stone); }
 /* Phones: every relic in one row, so the dig site stays on screen. */
@@ -257,4 +256,34 @@
 @media (prefers-reduced-motion: reduce) { .rd-tile.is-breaking::after { display: none; } }
 .rd-how { margin-top: -0.25rem; }
 .rd-result-score { font-weight: 600; color: var(--stone); text-wrap: pretty; }
-.rd-restart { align-self: center; min-height: 44px; }
+/* A rare relic piece glows gold in its hollow. */
+.rd-tile.is-piece.is-rare { background-color: #E8C25A; box-shadow: inset 0 3px 5px rgba(60, 35, 15, 0.35), inset 0 0 0 2px #FDE68A; }
+
+.rd-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.rd-restart, .rd-sound { min-height: 44px; }
+.rd-sound[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.rd-share-note { font-weight: 700; color: #166534; min-height: 1.2em; }
+.rd-share-note:empty { display: none; }
+.rd-share-text { white-space: pre-wrap; text-align: left; font: inherit; font-size: 0.9rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.6rem 0.75rem; margin: 0; user-select: all; -webkit-user-select: all; }
+
+/* The museum shelf */
+.rd-museum { display: flex; flex-direction: column; gap: 0.7rem; border-top: 1px solid var(--border); padding-top: 0.9rem; }
+.rd-museum-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
+.rd-museum-title { font-size: 1.15rem; margin: 0; }
+.rd-museum-count { font-weight: 700; color: var(--stone); }
+.rd-shelf {
+  --sq: 26px;
+  list-style: none; margin: 0; padding: 0.7rem;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 0.6rem;
+  background: linear-gradient(#FBF3E2, #F1E4CC); border: 1px solid #E2CFAE; border-radius: var(--radius);
+}
+.rd-exhibit { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.25rem; padding: 0.6rem 0.4rem 0.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); text-align: center; }
+.rd-exhibit .rd-pic { margin-bottom: 0.2rem; }
+.rd-exhibit .rd-bed { fill: none; }
+.rd-exhibit.is-empty .rd-relic-name { color: var(--stone); }
+.rd-exhibit.is-rare { border-color: #CA8A04; box-shadow: 0 0 0 2px #FEF08A; }
+.rd-exhibit-rare { font-size: 0.75rem; font-weight: 800; color: #A16207; }
+.rd-museum .gm-reset { align-self: flex-start; }
+@media (max-width: 520px) {
+  .rd-shelf { --sq: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0.5rem; gap: 0.45rem; }
+}

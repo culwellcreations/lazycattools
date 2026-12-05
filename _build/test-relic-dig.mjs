@@ -130,5 +130,41 @@ const src = (await import('node:fs')).readFileSync(new URL('../assets/js/relic-d
 const code = src.replace(/\/\/.*$/gm, '').replace(/typeof window !== 'undefined' \? window : globalThis/, '');
 check(!/document|window|localStorage|fetch\(|XMLHttpRequest|addEventListener/.test(code), 'engine has no page, storage or network code');
 
+// ── Daily-only relics, rare relics and the Daily Dig ───────────────────────
+eq(D.RELICS.amphora.cells, [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2]], 'Clay Amphora plus shape');
+eq(D.RELICS.goblet.cells, [[0, 0], [1, 0], [2, 0], [1, 1], [1, 2]], 'Silver Goblet T shape');
+eq(D.RELICS.bone.cells, [[0, 0], [0, 1], [0, 2]], 'Fossil Bone 1×3');
+eq(D.RELIC_IDS.filter((id) => D.RELICS[id].daily), ['amphora', 'goblet', 'bone'], 'three relics are Daily Dig only');
+check(D.LEVELS.every((l) => l.relics.every((id) => !D.RELICS[id].daily)), 'the levels never use Daily Dig relics');
+{
+  let rare = 0, n = 0;
+  for (let t = 0; t < 3000; t++) D.newLevel(2, R).relics.forEach((r) => { rare += r.rare; n++; });
+  check(rare / n > 0.035 && rare / n < 0.07, `about 1 relic in 20 is rare (${(100 * rare / n).toFixed(1)}%)`);
+}
+eq([D.dailyNumber('2026-12-05'), D.dailyNumber('2026-12-06'), D.dailyNumber('2027-12-05')], [1, 2, 366], 'Daily Dig numbers count days from Dec 5, 2026');
+eq(D.dayKey(new Date(2027, 0, 9, 23, 59)), '2027-01-09', 'day key uses the local date');
+{
+  const a = D.dailyLevel('2026-12-05'), b = D.dailyLevel('2026-12-05'), c = D.dailyLevel('2026-12-06');
+  check(a.owner.join() === b.owner.join() && JSON.stringify(a.relics) === JSON.stringify(b.relics), 'the same date gives everyone the same dig');
+  check(a.owner.join() !== c.owner.join(), 'the next day gives a different dig');
+  let ok = true, seenIds = new Set(), sizes = new Set();
+  for (let d = 0; d < 1500; d++) {
+    const s = D.dailyLevel(D.dayKey(new Date(2026, 11, 5 + d)));
+    const ids = s.relics.map((r) => r.id);
+    ids.forEach((id) => seenIds.add(id));
+    sizes.add(s.size);
+    if (new Set(ids).size !== 3 || s.picks !== s.pieceTotal + 2 || s.number !== d + 1) ok = false;
+    // Relics never touch.
+    s.relics.forEach((r, k) => r.tiles.forEach((t) => D.around(t, s.size).forEach((n) => { if (s.owner[n] != null && s.owner[n] !== k) ok = false; })));
+  }
+  check(ok, 'every Daily Dig has 3 different relics, tiles + 2 picks, the right number and relics apart (1,500 days)');
+  check(seenIds.size === 7 && sizes.size === 1 && sizes.has(8), 'all seven relics turn up across Daily Digs, always 8 × 8');
+  const s = D.dailyLevel('2026-12-07');
+  s.relics.forEach((r) => r.tiles.forEach((t) => D.dig(s, t)));
+  check(s.status === 'won' && s.picks === 2 + 3 * 3, 'a Daily Dig plays like any level (wins with the bonus picks)');
+}
+const sr = D.seededRng('x');
+check(Array.from({ length: 2000 }, () => sr.int(7)).every((v) => v >= 0 && v < 7 && Number.isInteger(v)), 'seeded numbers stay in range');
+
 console.log(`${passes} passed, ${fails} failed`);
 process.exit(fails ? 1 : 0);

@@ -3,6 +3,7 @@
 // numbers, which relic each piece belongs to, the outlines), samples layouts that
 // fit all of it, and digs the tile most likely to hold a relic piece.
 // Run: node _build/sim-relic-dig.mjs [games per level] [picks per level, e.g. 10,14,18]
+// Daily Dig instead of the levels: DAILY=1 node _build/sim-relic-dig.mjs
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const D = require('../assets/js/relic-dig.js');
@@ -96,7 +97,7 @@ function casualPick(s) {
 function randomPick(s) { const open = [...Array(s.size * s.size).keys()].filter((i) => !s.broken[i]); return open[rng.int(open.length)]; }
 
 function play(levelIndex, picker, picks) {
-  const s = D.newLevel(levelIndex, rng);
+  const s = levelIndex < 0 ? D.dailyLevel(D.dayKey(new Date(2026, 11, 5 + rng.int(3000)))) : D.newLevel(levelIndex, rng);
   if (picks) { s.picks = picks; s.startPicks = picks; }
   while (s.status === 'playing') D.dig(s, picker(s));
   return { won: s.status === 'won', found: s.piecesFound, total: s.pieceTotal, left: s.picks };
@@ -104,11 +105,11 @@ function play(levelIndex, picker, picks) {
 
 const games = Number(process.argv[2] || 200);
 const override = process.argv[3] ? process.argv[3].split(',').map(Number) : [];
-for (let L = 0; L < D.LEVELS.length; L++) {
+for (const L of process.env.DAILY ? [-1] : D.LEVELS.map((_, i) => i)) {
   for (const [label, picker] of (process.env.SENSIBLE_ONLY ? [['sensible player', casualPick]] : [['careful player', smartPick], ['sensible player', casualPick], ['random taps', randomPick]])) {
     let wins = 0, found = 0, total = 0;
     const n = label === 'careful player' ? games : games * 5;
     for (let g = 0; g < n; g++) { const r = play(L, picker, override[L]); wins += r.won; found += r.found; total += r.total; }
-    console.log(`Level ${L + 1} (${D.LEVELS[L].size}×${D.LEVELS[L].size}, ${override[L] || D.LEVELS[L].picks} picks), ${label}: wins ${(100 * wins / n).toFixed(0)}% of ${n}, finds ${(100 * found / total).toFixed(0)}% of relic tiles on average`);
+    console.log(`${L < 0 ? 'Daily Dig (8×8, 3 random relics, tiles + 2 picks)' : `Level ${L + 1} (${D.LEVELS[L].size}×${D.LEVELS[L].size}, ${override[L] || D.LEVELS[L].picks} picks)`}, ${label}: wins ${(100 * wins / n).toFixed(0)}% of ${n}, finds ${(100 * found / total).toFixed(0)}% of relic tiles on average`);
   }
 }
