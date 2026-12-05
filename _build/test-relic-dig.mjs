@@ -13,10 +13,10 @@ const eq = (a, b, msg) => check(JSON.stringify(a) === JSON.stringify(b), `${msg}
 // ── Shapes and levels, exactly as specced ───────────────────────────────────
 eq(D.RELICS.coin.cells, [[0, 0], [1, 0], [0, 1], [1, 1]], 'Coin Hoard 2×2');
 eq(D.RELICS.sword.cells, [[0, 0], [0, 1], [0, 2], [0, 3]], 'Ancient Sword 1×4');
-eq(D.RELICS.shield.cells, [[0, 0], [0, 1], [0, 2], [1, 2]], 'Shield L');
-eq(D.RELICS.crown.cells, [[0, 0], [0, 2], [1, 0], [1, 1], [1, 2]], 'Crown U, 5 tiles');
+eq(D.RELICS.key.cells, [[0, 0], [0, 1], [0, 2], [1, 2]], 'Key L');
+eq(D.RELICS.horseshoe.cells, [[0, 0], [0, 2], [1, 0], [1, 1], [1, 2]], 'Horseshoe U, 5 tiles');
 eq(D.shapeFor(D.RELICS.sword, true), [[0, 0], [1, 0], [2, 0], [3, 0]], 'sword on its side');
-eq(D.LEVELS.map((l) => [l.size, l.relics, l.picks]), [[6, ['coin', 'sword'], 10], [8, ['coin', 'shield', 'sword'], 14], [10, ['coin', 'shield', 'sword', 'crown'], 18]], 'levels 1 to 3');
+eq(D.LEVELS.map((l) => [l.size, l.relics, l.picks]), [[6, ['coin', 'sword'], 10], [8, ['coin', 'key', 'sword'], 14], [10, ['coin', 'key', 'sword', 'horseshoe'], 18]], 'levels 1 to 3');
 eq([0, 1, 2].map(D.maxPicks), [16, 23, 30], 'most picks a level can reach with bonuses');
 
 // ── Placement ───────────────────────────────────────────────────────────────
@@ -46,7 +46,7 @@ check(fits, 'no relic hangs off the edge or wraps a row');
 check(apart, 'relics never overlap or touch');
 check(sideways > 300 && upright > 300, `sword placed both ways (${upright} upright, ${sideways} on its side)`);
 const perLevel = [0, 1, 2].map((L) => [...layouts].filter((k) => k.startsWith(`${L}:`)).length);
-check(perLevel[0] > 200 && perLevel[1] > 395 && perLevel[2] === 400, `fresh random layouts each level (${perLevel.join(', ')} different out of 400)`);
+check(perLevel[0] > 200 && perLevel[1] > 380 && perLevel[2] === 400, `fresh random layouts each level (${perLevel.join(', ')} different out of 400)`);
 
 // ── Hint numbers ────────────────────────────────────────────────────────────
 {

@@ -29,7 +29,7 @@ ${stats([['rd-level', 'Level', '1'], ['rd-picks', 'Picks left', '10'], ['rd-scor
   <div class="rd-board-wrap">
     <div class="rd-board" id="rd-board" role="grid" aria-label="Dig site" aria-describedby="rd-how"></div>
   </div>
-  <p class="field-note rd-how" id="rd-how"><strong>How to play:</strong> tap a tile to break it (1 pick). A number tells you how many relic pieces touch that tile. Use the outlines above to work out where each relic lies. Finish a whole relic for +3 picks.</p>
+  <p class="field-note rd-how" id="rd-how"><strong>How to play:</strong> tap a tile to break it (1 pick). A number tells you how many relic pieces touch that tile. A relic piece shows part of the relic's picture, so you can see which way it carries on. Match it to the pictures above. Finish a whole relic for +3 picks.</p>
   <div class="gm-result" id="rd-result" hidden>
     <p class="gm-result-text" id="rd-result-text"></p>
     <p class="rd-result-score" id="rd-result-score"></p>
@@ -51,7 +51,8 @@ ${PRIVATE_NOTE('best score')}`,
 <ul>
   <li><strong>Break tiles with your picks.</strong> Under each tile is either a piece of a relic or plain dirt.</li>
   <li><strong>A number on a dirt tile</strong> tells you how many relic pieces touch it, counting all 8 tiles around it, diagonals too. A 0 means nothing is buried next to it, so dig somewhere else.</li>
-  <li><strong>Use the relic outlines at the top</strong> to work out which shape fits the clues. Once you've found one piece of a relic, its outline tells you exactly where the rest could be.</li>
+  <li><strong>Break a relic piece and you'll see part of the relic</strong> in the dirt: the tip of the sword, the ring of the key, the edge of a coin. The picture runs on into the tiles next to it, so it shows you which way to keep digging.</li>
+  <li><strong>Use the relic pictures at the top</strong> to work out which shape fits the clues. They show each relic the way it's buried, so once you've found one piece, you can tell exactly where the rest could be.</li>
   <li><strong>Finish a whole relic to earn +3 picks,</strong> added straight away. Single pieces don't earn anything extra, so finishing relics is how you keep going.</li>
   <li><strong>Find every relic before your picks run out.</strong> The level ends the moment the last piece is uncovered, even if you have picks left over.</li>
 </ul>
@@ -61,14 +62,14 @@ ${PRIVATE_NOTE('best score')}`,
 <ul>
   <li><strong>Coin Hoard:</strong> a 2 × 2 square, 4 tiles.</li>
   <li><strong>Ancient Sword:</strong> a straight line of 4 tiles, lying either upright or on its side. The outline at the top shows which.</li>
-  <li><strong>Shield:</strong> an L shape, 4 tiles.</li>
-  <li><strong>Crown:</strong> a U shape on its side, 5 tiles.</li>
+  <li><strong>Ancient Key:</strong> an L shape, 4 tiles. The ring is at the top and the teeth stick out to the right at the bottom.</li>
+  <li><strong>Golden Horseshoe:</strong> a U shape lying on its side, open to the left, 5 tiles.</li>
 </ul>
 
 <h2>Levels, picks and scoring</h2>
 <ul>
   <li><strong>Level 1:</strong> a 6 × 6 dig site with the Coin Hoard and the Ancient Sword. 10 picks to start, up to 16 with bonuses.</li>
-  <li><strong>Level 2:</strong> 8 × 8 with the Coin Hoard, the Shield and the Ancient Sword. 14 picks, up to 23.</li>
+  <li><strong>Level 2:</strong> 8 × 8 with the Coin Hoard, the Ancient Key and the Ancient Sword. 14 picks, up to 23.</li>
   <li><strong>Level 3:</strong> 10 × 10 with all four relics. 18 picks, up to 30.</li>
 </ul>
 <p>A level's score is 100 points for each relic tile plus 50 points for each pick left over, and your total adds up across the levels. Clear Level 3 and you start again at Level 1 with new layouts. Run out of picks and the level shows where the relics were; <strong>Try again</strong> gives you the same level with a fresh layout, and you keep the points from the levels you've already cleared.</p>
@@ -77,7 +78,7 @@ ${PRIVATE_NOTE('best score')}`,
 <h2>Ways to play it</h2>
 <ul>
   <li><strong>A thinking puzzle break.</strong> Each level takes a few minutes.</li>
-  <li><strong>A game for kids who like digging games.</strong> Every relic piece shows a picture, and every clue is a plain number.</li>
+  <li><strong>A game for kids who like digging games.</strong> Every relic piece shows part of a picture, and every clue is a plain number.</li>
   <li><strong>A Minesweeper-style puzzle with a treasure at the end.</strong> If you like reading the numbers, try <a href="/games/minesweeper/">Minesweeper</a> too.</li>
 </ul>
 ${PRIVATE_SECTION('best score')}`,
@@ -85,7 +86,7 @@ ${PRIVATE_SECTION('best score')}`,
   faq: [
     ['How do I play?', 'Press Start and tap tiles to break them, one pick each. Dig up every piece of every relic shown at the top before your picks run out. Numbers on dirt tiles tell you how close the relics are.'],
     ['What do the numbers mean?', 'How many relic pieces touch that tile, counting all 8 tiles around it, including diagonals. A 0 means no relic touches it.'],
-    ['What are the shapes at the top?', 'The relics hidden in this level, in the shape and direction they\'re buried. They fill in as you find pieces, with "2 of 4 found" written under each one.'],
+    ['What are the pictures at the top?', 'The relics hidden in this level, drawn in the shape and direction they\'re buried. Each one is faded until you dig it up, fills in piece by piece as you find it, and has "2 of 4 found" written under it.'],
     ['How do I get more picks?', 'Finish a whole relic. Each completed relic earns +3 picks straight away. Finding single pieces doesn\'t earn extra picks.'],
     ['What happens when I run out of picks?', 'The level ends and shows where the relics were, so you can see what you missed. Try again gives you the same level with a new layout.'],
     ['Is my best score saved anywhere?', 'Only on this device, in your browser. It\'s never sent anywhere, and Reset best score clears it.'],

@@ -15,15 +15,15 @@
   const RELICS = {
     coin: { id: 'coin', name: 'Coin Hoard', cells: [[0, 0], [1, 0], [0, 1], [1, 1]] },
     sword: { id: 'sword', name: 'Ancient Sword', cells: [[0, 0], [0, 1], [0, 2], [0, 3]], turns: true }, // upright or on its side
-    shield: { id: 'shield', name: 'Shield', cells: [[0, 0], [0, 1], [0, 2], [1, 2]] },
-    crown: { id: 'crown', name: 'Crown', cells: [[0, 0], [0, 2], [1, 0], [1, 1], [1, 2]] },
+    key: { id: 'key', name: 'Ancient Key', cells: [[0, 0], [0, 1], [0, 2], [1, 2]] },
+    horseshoe: { id: 'horseshoe', name: 'Golden Horseshoe', cells: [[0, 0], [0, 2], [1, 0], [1, 1], [1, 2]] },
   };
 
   // ── The levels ─────────────────────────────────────────────────────────────
   const LEVELS = [
     { number: 1, size: 6, relics: ['coin', 'sword'], picks: 10 },
-    { number: 2, size: 8, relics: ['coin', 'shield', 'sword'], picks: 14 },
-    { number: 3, size: 10, relics: ['coin', 'shield', 'sword', 'crown'], picks: 18 },
+    { number: 2, size: 8, relics: ['coin', 'key', 'sword'], picks: 14 },
+    { number: 3, size: 10, relics: ['coin', 'key', 'sword', 'horseshoe'], picks: 18 },
   ];
   const BONUS_PICKS = 3; // for each relic fully uncovered
   const POINTS_PER_TILE = 100; // per relic tile found

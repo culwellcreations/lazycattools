@@ -37,7 +37,7 @@ export const GAMES = [
     slug: 'relic-dig', priority: '0.8',
     name: 'Relic Dig',
     card: 'Break tiles, read the clues, and dig up every hidden relic before your picks run out.',
-    llms: 'A digging puzzle: relics (Coin Hoard, Ancient Sword, Shield, Crown) are hidden under the tiles, and you have a limited number of picks. Broken dirt tiles show how many relic pieces touch them, and outlines at the top show each relic\'s shape and fill in as you find pieces. Finishing a relic earns +3 picks. Three levels (6 × 6 with 10 picks, 8 × 8 with 14, 10 × 10 with 18); 100 points per relic tile plus 50 per pick left. Keeps your furthest level and highest total in your own browser only. Runs offline once loaded.',
+    llms: 'A digging puzzle: relics (Coin Hoard, Ancient Sword, Ancient Key, Golden Horseshoe) are hidden under the tiles, and you have a limited number of picks. Broken dirt tiles show how many relic pieces touch them, and outlines at the top show each relic\'s shape and fill in as you find pieces. Finishing a relic earns +3 picks. Three levels (6 × 6 with 10 picks, 8 × 8 with 14, 10 × 10 with 18); 100 points per relic tile plus 50 per pick left. Keeps your furthest level and highest total in your own browser only. Runs offline once loaded.',
     icon: svg('<path d="M14 4c3 0 6 2 7 5-2-1.5-4.5-2-7-2Z"/><path d="m14 7-9 13"/><path d="M3 21h8"/>'),
   },
 ];
