@@ -1,0 +1,94 @@
+import { stats, PRIVATE_NOTE, PRIVATE_SECTION } from './shared.mjs';
+
+// The lazy cat as an archaeologist: the usual sleeping cat, plus an explorer's
+// hat and a pickaxe it has no intention of using.
+const DIGGER = `
+<div class="gm-mascot rd-mascot">
+  <span class="rd-digger" aria-hidden="true">
+    <img src="/assets/images/lazy-cat.png" width="72" height="36" alt="">
+    <svg class="rd-hat" viewBox="0 0 40 22"><ellipse cx="20" cy="18" rx="19" ry="3.5" fill="#B45309"/><path d="M8 18c0-9 5-15 12-15s12 6 12 15Z" fill="#D97706"/><path d="M8.5 14h23" stroke="#78350F" stroke-width="2.4"/></svg>
+    <svg class="rd-pick" viewBox="0 0 40 40"><path d="M8 34 28 12" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/><path d="M14 6c8-1 16 3 20 11-6-4-12-6-20-6Z" fill="#64748B"/><path d="M14 6c8-1 16 3 20 11" stroke="#334155" stroke-width="1.5" fill="none"/></svg>
+  </span>
+  <p class="gm-mascot-line" id="rd-cat">Press Start. I'll supervise the digging.</p>
+</div>`;
+
+export default {
+  title: 'Relic Dig Game | Dig Up Hidden Relics, Free | Lazy Cat Tools',
+  description: 'Free Relic Dig game. Break tiles, follow the clues, and uncover every hidden relic before your picks run out. No sign-up.',
+  ogDescription: 'Break tiles with a limited number of picks, use the number clues and the relic outlines, and dig up every hidden relic. Free, no sign-up.',
+  h1: 'Relic Dig',
+  intro: 'Relics are buried under the tiles, and you have a limited number of picks to dig them up. The numbers and the relic outlines tell you where to dig. Our archaeologist is a lazy cat with a pickaxe, so the digging is up to you. Free forever, no sign-up, and nothing you do leaves your device.',
+
+  tool: `
+<section class="gm-game rd-game" aria-label="Relic Dig">
+${DIGGER}
+${stats([['rd-level', 'Level', '1'], ['rd-picks', 'Picks left', '10'], ['rd-score', 'Score', '0']])}
+  <p class="rd-toast" id="rd-toast" role="status" aria-live="polite"></p>
+  <div class="rd-relics" id="rd-relics" aria-label="Relics to find"></div>
+  <button type="button" class="btn-primary gm-start" id="rd-start">Start Level 1</button>
+  <div class="rd-board-wrap">
+    <div class="rd-board" id="rd-board" role="grid" aria-label="Dig site" aria-describedby="rd-how"></div>
+  </div>
+  <p class="field-note rd-how" id="rd-how"><strong>How to play:</strong> tap a tile to break it (1 pick). A number tells you how many relic pieces touch that tile. Use the outlines above to work out where each relic lies. Finish a whole relic for +3 picks.</p>
+  <div class="gm-result" id="rd-result" hidden>
+    <p class="gm-result-text" id="rd-result-text"></p>
+    <p class="rd-result-score" id="rd-result-score"></p>
+    <button type="button" class="btn-primary" id="rd-next">Next level</button>
+  </div>
+  <button type="button" class="btn-secondary rd-restart" id="rd-restart" hidden>Restart level</button>
+  <div class="gm-best">
+    <p class="gm-best-line">Furthest level: <strong id="rd-best-level">none yet</strong><br>Highest total score: <strong id="rd-best-score">none yet</strong></p>
+    <button type="button" class="btn-secondary gm-reset" id="rd-best-reset">Reset best score</button>
+  </div>
+  <p class="field-note gm-device">Your best score lives only on this device, in this browser. It's never sent anywhere.</p>
+</section>
+<p class="visually-hidden" id="rd-announce" aria-live="polite"></p>
+${PRIVATE_NOTE('best score')}`,
+
+  content: `
+<h2>How to play Relic Dig</h2>
+<p>Relics are buried under the tiles of the dig site. Press <strong>Start</strong>, then tap a tile to break it. Each tile you break uses one pick, and the picks left are shown in big numbers at the top.</p>
+<ul>
+  <li><strong>Break tiles with your picks.</strong> Under each tile is either a piece of a relic or plain dirt.</li>
+  <li><strong>A number on a dirt tile</strong> tells you how many relic pieces touch it, counting all 8 tiles around it, diagonals too. A 0 means nothing is buried next to it, so dig somewhere else.</li>
+  <li><strong>Use the relic outlines at the top</strong> to work out which shape fits the clues. Once you've found one piece of a relic, its outline tells you exactly where the rest could be.</li>
+  <li><strong>Finish a whole relic to earn +3 picks,</strong> added straight away. Single pieces don't earn anything extra, so finishing relics is how you keep going.</li>
+  <li><strong>Find every relic before your picks run out.</strong> The level ends the moment the last piece is uncovered, even if you have picks left over.</li>
+</ul>
+<p>Tapping a tile you've already broken does nothing and doesn't cost a pick. Relics never overlap or touch each other, not even at a corner, so there's always at least one tile of dirt between two relics.</p>
+
+<h2>The relics</h2>
+<ul>
+  <li><strong>Coin Hoard:</strong> a 2 × 2 square, 4 tiles.</li>
+  <li><strong>Ancient Sword:</strong> a straight line of 4 tiles, lying either upright or on its side. The outline at the top shows which.</li>
+  <li><strong>Shield:</strong> an L shape, 4 tiles.</li>
+  <li><strong>Crown:</strong> a U shape on its side, 5 tiles.</li>
+</ul>
+
+<h2>Levels, picks and scoring</h2>
+<ul>
+  <li><strong>Level 1:</strong> a 6 × 6 dig site with the Coin Hoard and the Ancient Sword. 10 picks to start, up to 16 with bonuses.</li>
+  <li><strong>Level 2:</strong> 8 × 8 with the Coin Hoard, the Shield and the Ancient Sword. 14 picks, up to 23.</li>
+  <li><strong>Level 3:</strong> 10 × 10 with all four relics. 18 picks, up to 30.</li>
+</ul>
+<p>A level's score is 100 points for each relic tile plus 50 points for each pick left over, and your total adds up across the levels. Clear Level 3 and you start again at Level 1 with new layouts. Run out of picks and the level shows where the relics were; <strong>Try again</strong> gives you the same level with a fresh layout, and you keep the points from the levels you've already cleared.</p>
+<p>Your furthest level and highest total score are kept in your browser on this device only. <strong>Reset best score</strong> clears them.</p>
+
+<h2>Ways to play it</h2>
+<ul>
+  <li><strong>A thinking puzzle break.</strong> Each level takes a few minutes.</li>
+  <li><strong>A game for kids who like digging games.</strong> Every relic piece shows a picture, and every clue is a plain number.</li>
+  <li><strong>A Minesweeper-style puzzle with a treasure at the end.</strong> If you like reading the numbers, try <a href="/games/minesweeper/">Minesweeper</a> too.</li>
+</ul>
+${PRIVATE_SECTION('best score')}`,
+
+  faq: [
+    ['How do I play?', 'Press Start and tap tiles to break them, one pick each. Dig up every piece of every relic shown at the top before your picks run out. Numbers on dirt tiles tell you how close the relics are.'],
+    ['What do the numbers mean?', 'How many relic pieces touch that tile, counting all 8 tiles around it, including diagonals. A 0 means no relic touches it.'],
+    ['What are the shapes at the top?', 'The relics hidden in this level, in the shape and direction they\'re buried. They fill in as you find pieces, with "2 of 4 found" written under each one.'],
+    ['How do I get more picks?', 'Finish a whole relic. Each completed relic earns +3 picks straight away. Finding single pieces doesn\'t earn extra picks.'],
+    ['What happens when I run out of picks?', 'The level ends and shows where the relics were, so you can see what you missed. Try again gives you the same level with a new layout.'],
+    ['Is my best score saved anywhere?', 'Only on this device, in your browser. It\'s never sent anywhere, and Reset best score clears it.'],
+    ['Do I need an account?', 'No. There\'s nothing to sign up for or install.'],
+  ],
+};

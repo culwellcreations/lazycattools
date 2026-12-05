@@ -38,13 +38,13 @@ for (const [dir, name] of Object.entries(SECTIONS)) {
     check(home.includes(`id="${anchor}"`), `${f}: section anchor exists on the homepage`);
   }
 }
-check(pages === 40, `40 tool pages with breadcrumbs (got ${pages})`);
+check(pages === 41, `41 tool pages with breadcrumbs (got ${pages})`);
 
 // Logo: the small PNG everywhere, with a size
 const all = [];
 const walk = (d) => { for (const e of readdirSync(join(ROOT, d), { withFileTypes: true })) { if (e.name.startsWith('.') || e.name === '_build' || e.name === 'node_modules') continue; const p = join(d, e.name); if (e.isDirectory()) walk(p); else if (e.name === 'index.html') all.push(p); } };
 walk('.');
-check(all.length >= 111, `found ${all.length} pages`);
+check(all.length >= 112, `found ${all.length} pages`);
 for (const p of all) {
   const html = read(p);
   check(!html.includes('lazy cat.svg'), `${p}: no 318 KB logo`);

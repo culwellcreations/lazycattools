@@ -15,7 +15,7 @@ const built = await buildSection({
   llmsHeading: 'Games',
   builder: 'build-games.mjs',
   css: ['/assets/css/games.css'],
-  scripts: (t) => ['/assets/js/games.js', ...(t.slug === 'word-search' ? ['/assets/js/word-search-themes.js'] : [])],
+  scripts: (t) => ['/assets/js/games.js', ...({ 'word-search': ['/assets/js/word-search-themes.js'], 'relic-dig': ['/assets/js/relic-dig.js'] }[t.slug] || [])],
 });
 
 console.log(`Built ${built} game pages.`);

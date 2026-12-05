@@ -118,6 +118,12 @@ Memory Match, Snake, Minesweeper and Word Search, at `/games/<slug>/`, with a la
 - **Build:** `node _build/build-games.mjs`, then `node _build/build-kitchen.mjs` (sitemap).
 - **Test:** `node _build/test-games.mjs` covers the rules (decks, collisions, safe first click, flood fill, every word readable, all 8 directions) and the built pages.
 
+## Relic Dig (game 5)
+
+- **Engine:** `assets/js/relic-dig.js` holds every rule (relic shapes, levels, placement, hint numbers, picks, +3 bonus picks, scoring, runs). It has no page, storage or network code (the test checks), so a future app can reuse it unchanged. Level picks, bonus and points are constants at the top.
+- **Page:** `_build/games/relic-dig.mjs` (text, archaeologist mascot) and `games/relic-dig/tool.js` (drawing and taps). Best results (`lct-games-relic-dig-level`, `-score`) live only in localStorage.
+- **Tests:** `node _build/test-relic-dig.mjs` (engine). **Balance:** `node _build/sim-relic-dig.mjs [games] [picks,e.g. 13,18,24]` plays thousands of levels with a careful player, a sensible player and random taps and prints win rates. With 10/14/18 picks: careful ~99/99/95%, sensible ~33/9/1%, random 0%.
+
 ## Home screen icon and tip
 
 - `site.webmanifest` and `assets/icons/` (apple-touch-icon 180, 192, 512 and a maskable 512) are linked from every page head, next to the favicon. The icons are the cat cropped from `assets/images/lazycatlogo.png` on white. `display` is `browser`, so a saved shortcut opens the page in the normal browser, ads and all.

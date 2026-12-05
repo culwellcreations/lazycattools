@@ -158,3 +158,86 @@
 .ws-list li { font-weight: 700; color: var(--ink); padding: 0.35rem 0.6rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
 .ws-list li.is-found { background: var(--hue); color: var(--stone); }
 .ws-list li s { text-decoration-thickness: 2px; }
+
+/* ── Relic Dig ────────────────────────────────────────────────────────────── */
+.rd-digger { position: relative; display: block; width: 72px; height: 36px; flex: none; }
+.rd-digger img { width: 72px; height: 36px; }
+.rd-hat { position: absolute; left: 1px; top: -9px; width: 26px; height: 15px; transform: rotate(-14deg); }
+.rd-pick { position: absolute; right: -10px; top: -14px; width: 26px; height: 26px; }
+.rd-game .gm-stats .gm-stat:nth-child(2) dd { font-size: 1.9rem; line-height: 1.1; }
+.rd-game .gm-stat.is-low { border-color: var(--highlight); background: #FFF1F2; }
+.rd-game .gm-stat.is-low dd { color: var(--highlight); }
+
+/* "+3 picks" message */
+.rd-toast {
+  min-height: 0; margin: -0.4rem 0 0; text-align: center; font-weight: 800; color: #166534;
+  background: #DCFCE7; border: 0 solid #86EFAC; border-radius: var(--radius-sm);
+  padding: 0; max-height: 0; overflow: hidden; opacity: 0; transition: opacity 0.2s, max-height 0.2s, padding 0.2s;
+}
+.rd-toast.is-on { opacity: 1; max-height: 3rem; padding: 0.45rem 0.75rem; border-width: 1px; }
+@media (prefers-reduced-motion: reduce) { .rd-toast { transition: none; } }
+
+/* The relic box */
+.rd-relics {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem;
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.7rem;
+}
+.rd-relic { --sq: 18px; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; min-width: 5.6rem; padding: 0.4rem 0.5rem; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border); }
+.rd-relic.is-done { border-color: #15803D; background: #F0FDF4; }
+.rd-shape { display: grid; gap: 2px; }
+.rd-sq { width: var(--sq); height: var(--sq); border: 1.5px dashed var(--stone); border-radius: 3px; display: flex; align-items: center; justify-content: center; }
+.rd-sq.is-found { border: 1.5px solid var(--fg); background: var(--bg); color: var(--fg); }
+.rd-sq.is-missed { border-color: var(--highlight); }
+.rd-sq svg { width: 78%; height: 78%; }
+.rd-relic-name { font-size: 0.8rem; font-weight: 800; color: var(--ink); text-align: center; line-height: 1.2; }
+.rd-relic-count { font-size: 0.75rem; font-weight: 600; color: var(--stone); }
+/* Phones: every relic in one row, so the dig site stays on screen. */
+@media (max-width: 520px) {
+  .rd-relics { display: grid; grid-template-columns: repeat(var(--count, 4), minmax(0, 1fr)); gap: 0.35rem; padding: 0.45rem; }
+  .rd-relic { --sq: 11px; min-width: 0; padding: 0.35rem 0.2rem; justify-content: flex-start; }
+  .rd-relic-name { font-size: 0.7rem; }
+  .rd-relic-count { font-size: 0.68rem; text-align: center; }
+}
+.rd-relic.is-done .rd-relic-count { color: #15803D; font-weight: 800; }
+
+/* The dig site */
+.rd-board-wrap { width: 100%; }
+.rd-board {
+  --n: 6;
+  display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px;
+  width: 100%; max-width: calc(var(--n) * 52px); margin: 0 auto; aspect-ratio: 1;
+  padding: 2px; background: #57381F; border-radius: var(--radius-sm);
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+/* Phones: let the board run almost edge to edge, so 10 × 10 tiles stay big enough to tap. */
+@media (max-width: 520px) {
+  .rd-board-wrap { width: calc(100vw - 8px); margin-left: calc(50% - 50vw + 4px); }
+  .rd-board { max-width: none; }
+}
+.rd-tile {
+  display: flex; align-items: center; justify-content: center; padding: 0; min-width: 0;
+  border: 0; border-radius: 3px; font: inherit; font-weight: 800; font-size: clamp(0.85rem, 3.4vw, 1.2rem);
+  /* Unbroken: packed dirt, with a raised edge. */
+  background: #9A6B3C;
+  background-image: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.14) 0 2px, transparent 3px), radial-gradient(circle at 70% 70%, rgba(0, 0, 0, 0.14) 0 2px, transparent 3px);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.18), inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+  color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.rd-tile:hover { background-color: #87592F; }
+.rd-tile:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--ink); position: relative; z-index: 1; }
+.rd-board.is-idle .rd-tile { cursor: default; }
+.rd-board.is-idle .rd-tile:hover { background-color: #9A6B3C; }
+/* Broken dirt: pale sand with the number in it. */
+.rd-tile.is-dirt { background: #FBF3E2; box-shadow: none; color: #57381F; cursor: default; }
+.rd-tile.is-dirt.n0 { color: #C2A27C; }
+.rd-tile.is-dirt.n1 { color: #1D4ED8; } .rd-tile.is-dirt.n2 { color: #15803D; } .rd-tile.is-dirt.n3 { color: #B91C1C; }
+.rd-tile.is-dirt.n4, .rd-tile.is-dirt.n5, .rd-tile.is-dirt.n6, .rd-tile.is-dirt.n7, .rd-tile.is-dirt.n8 { color: #6D28D9; }
+/* A relic piece: its own color and picture. */
+.rd-tile.is-piece { background: var(--bg); color: var(--fg); box-shadow: inset 0 0 0 2px var(--fg); cursor: default; }
+.rd-tile svg { width: 70%; height: 70%; }
+/* After losing: where the relics were, as outlines. */
+.rd-tile.is-missed { background: #FBF3E2; color: var(--fg); box-shadow: inset 0 0 0 2px var(--fg); outline: 2px dashed var(--highlight); outline-offset: -5px; }
+.rd-tile.is-missed svg { opacity: 0.55; }
+.rd-how { margin-top: -0.25rem; }
+.rd-result-score { font-weight: 600; color: var(--stone); text-wrap: pretty; }
+.rd-restart { align-self: center; min-height: 44px; }

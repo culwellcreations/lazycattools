@@ -157,6 +157,7 @@ const spec = {
   snake: 'Snake Game | Free Classic Snake, No Sign-Up | Lazy Cat Tools',
   minesweeper: 'Minesweeper Game | Free Classic Minesweeper, No Sign-Up | Lazy Cat Tools',
   'word-search': 'Word Search Game | Free Word Search Puzzles, No Sign-Up | Lazy Cat Tools',
+  'relic-dig': 'Relic Dig Game | Dig Up Hidden Relics, Free | Lazy Cat Tools',
 };
 const home = read('index.html'), sitemap = read('sitemap.xml'), llms = read('llms.txt');
 for (const t of GAMES) {
@@ -175,6 +176,7 @@ for (const t of GAMES) {
   check(/<button[^>]*id="[a-z]+-start"/.test(html), `${t.slug}: a Start button`);
   check(html.includes('aria-live="polite"'), `${t.slug}: results announced`);
   if (t.slug !== 'word-search') check(html.includes('only on this device'), `${t.slug}: best score line`);
+  check(!/monopoly|pok[eé]mon/i.test(html), `${t.slug}: no other game's name on the page`);
   check(!/—/.test(html.split('<main')[1].split('</main>')[0]), `${t.slug}: no em dashes in the game`);
   check(home.includes(`href="${url}" class="tool-card-link"`), `${t.slug}: homepage card`);
   check(new RegExp(`<loc>https://lazycattools.com${url}</loc>[\\s\\S]{0,120}<changefreq>monthly</changefreq>[\\s\\S]{0,40}<priority>0.8</priority>`).test(sitemap), `${t.slug}: in sitemap, monthly, 0.8`);
